@@ -1,7 +1,18 @@
+import { formatDeltaGrams, formatGrams } from "@/lib/care/weight-growth";
+
+const MINE = "#2c2430";
+const MINE_DOT = "#e8a4b8";
+const MEASURED = "#7eafa0";
+const REFERENCE = "#cbb892";
+const AVERAGE = "#7eafa0";
+
 export function GrowthChart({
   mine,
   average,
   guide = [],
+  currentG = null,
+  previousG = null,
+  ageMonths = null,
 }: {
   mine: { month: number; weightG: number }[];
   average: { month: number; weightG: number }[];
@@ -10,21 +21,29 @@ export function GrowthChart({
     weightG: number;
     source: "reference" | "measured";
   }[];
+  currentG?: number | null;
+  previousG?: number | null;
+  ageMonths?: number | null;
 }) {
   const points = [...mine, ...average, ...guide];
-  if (points.length === 0) {
+  const hasMeasured = guide.some((point) => point.source === "measured");
+  const hasReference = guide.some((point) => point.source === "reference");
+  const delta =
+    currentG != null && previousG != null ? currentG - previousG : null;
+
+  if (points.length === 0 && currentG == null) {
     return (
-      <p className="rounded-2xl bg-sand px-4 py-6 text-center text-sm text-muted">
+      <p className="rounded-2xl bg-[#f7f3f6] px-4 py-6 text-center text-sm text-[#6d675f]">
         体重記録がまだありません。
       </p>
     );
   }
+
   const maxX = Math.max(...points.map((point) => point.month), 1);
   const maxY = Math.max(...points.map((point) => point.weightG), 1) * 1.08;
   const width = 640;
-  const height = 280;
-  const pad = 40;
-  const hasMeasuredGuide = guide.some((point) => point.source === "measured");
+  const height = 240;
+  const pad = 36;
 
   function x(month: number) {
     return pad + (month / maxX) * (width - pad * 2);
@@ -43,79 +62,107 @@ export function GrowthChart({
 
   return (
     <div className="w-full max-w-full overflow-hidden">
-      {guide.length > 0 ? (
-        <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <span>黒：あなたのクレス</span>
-          <span className="text-[#8a7a4a]">橙：参考目安</span>
-          {hasMeasuredGuide ? (
-            <span className="text-[#3d8f7a]">緑：クレスノート実測平均</span>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[11px] tracking-[0.18em] text-[#8a7f88]">NOW</p>
+          <p className="mt-1 text-[2.15rem] font-semibold leading-none tabular-nums text-[#2c2430]">
+            {currentG != null ? formatGrams(currentG) : "—"}
+          </p>
+          {ageMonths != null ? (
+            <p className="mt-2 text-sm text-[#6d675f]">{ageMonths}ヶ月</p>
           ) : null}
         </div>
-      ) : null}
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="h-auto w-full max-w-full"
-      >
-        <rect width={width} height={height} rx="20" fill="#f6f3f6" />
-        {[0.25, 0.5, 0.75].map((frac) => (
+        {previousG != null && currentG != null ? (
+          <div className="min-w-0 text-right">
+            <p className="text-[11px] tracking-[0.18em] text-[#8a7f88]">前回</p>
+            <p className="mt-1 text-sm tabular-nums text-[#2c2430]">
+              {formatGrams(previousG)} → {formatGrams(currentG)}
+            </p>
+            {delta != null ? (
+              <p className="mt-1 text-base font-semibold tabular-nums text-[#7eafa0]">
+                {formatDeltaGrams(delta)}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+
+      {points.length > 0 ? (
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="mt-4 h-auto w-full max-w-full"
+          aria-label="成長の記録"
+        >
+          <rect width={width} height={height} rx="22" fill="#f7f3f6" />
           <line
-            key={frac}
             x1={pad}
             x2={width - pad}
-            y1={pad + (height - pad * 2) * frac}
-            y2={pad + (height - pad * 2) * frac}
-            stroke="#e8dde8"
+            y1={height / 2}
+            y2={height / 2}
+            stroke="#eadfe8"
           />
-        ))}
-        <text x={pad} y={22} fontSize="11" fill="#6d675f">
-          g
-        </text>
-        <text x={width - 78} y={height - 12} fontSize="11" fill="#6d675f">
-          月齢
-        </text>
-        {average.length > 1 ? (
-          <path d={path(average)} fill="none" stroke="#9de0c4" strokeWidth="5" />
+          <text x={pad} y={22} fontSize="11" fill="#8a7f88">
+            g
+          </text>
+          <text x={width - 72} y={height - 12} fontSize="11" fill="#8a7f88">
+            月齢
+          </text>
+          {average.length > 1 ? (
+            <path d={path(average)} fill="none" stroke={AVERAGE} strokeWidth="4.5" strokeLinecap="round" />
+          ) : null}
+          {guide.length > 1 ? (
+            <path
+              d={path(guide)}
+              fill="none"
+              stroke={hasMeasured ? MEASURED : REFERENCE}
+              strokeWidth={hasMeasured ? 4.5 : 3.4}
+              strokeDasharray={hasMeasured ? undefined : "6 7"}
+              strokeLinecap="round"
+            />
+          ) : null}
+          {mine.length > 1 ? (
+            <path d={path(mine)} fill="none" stroke={MINE} strokeWidth="3" strokeLinecap="round" />
+          ) : null}
+          {mine.map((point) => (
+            <circle
+              key={`m-${point.month}-${point.weightG}`}
+              cx={x(point.month)}
+              cy={y(point.weightG)}
+              r="5.5"
+              fill={MINE_DOT}
+              stroke={MINE}
+              strokeWidth="1.4"
+            />
+          ))}
+        </svg>
+      ) : null}
+
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[#6d675f]">
+        {mine.length > 0 ? (
+          <li className="flex items-center gap-1.5">
+            <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: MINE_DOT }} />
+            この子
+          </li>
         ) : null}
-        {guide.length > 1 ? (
-          <path
-            d={path(guide)}
-            fill="none"
-            stroke="#c4b07a"
-            strokeWidth="4"
-            strokeDasharray="7 6"
-          />
+        {average.length > 0 ? (
+          <li className="flex items-center gap-1.5">
+            <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: AVERAGE }} />
+            同じ条件の平均
+          </li>
         ) : null}
-        {mine.length > 1 ? (
-          <path d={path(mine)} fill="none" stroke="#17141c" strokeWidth="2.6" />
+        {hasMeasured ? (
+          <li className="flex items-center gap-1.5">
+            <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: MEASURED }} />
+            クレスノート実測平均
+          </li>
         ) : null}
-        {mine.map((point) => (
-          <circle
-            key={`m-${point.month}-${point.weightG}`}
-            cx={x(point.month)}
-            cy={y(point.weightG)}
-            r="4.5"
-            fill="#17141c"
-          />
-        ))}
-        {average.map((point) => (
-          <circle
-            key={`a-${point.month}-${point.weightG}`}
-            cx={x(point.month)}
-            cy={y(point.weightG)}
-            r="3.5"
-            fill="#6f9d88"
-          />
-        ))}
-        {guide.map((point) => (
-          <circle
-            key={`g-${point.source}-${point.month}-${point.weightG}`}
-            cx={x(point.month)}
-            cy={y(point.weightG)}
-            r="3.5"
-            fill={point.source === "measured" ? "#3d8f7a" : "#c4b07a"}
-          />
-        ))}
-      </svg>
+        {hasReference ? (
+          <li className="flex items-center gap-1.5">
+            <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: REFERENCE }} />
+            参考目安
+          </li>
+        ) : null}
+      </ul>
     </div>
   );
 }

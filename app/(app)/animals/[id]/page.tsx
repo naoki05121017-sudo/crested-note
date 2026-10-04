@@ -8,6 +8,7 @@ import {
   AnimalHeroDeltas,
   AnimalPedigreeAndBreedings,
   AnimalWeightHistory,
+  AnimalAlbum,
 } from "@/app/(app)/animals/animal-detail-deferred";
 import { CheckCadenceFields } from "@/app/(app)/animals/check-cadence-fields";
 import { AnimalMore } from "@/app/(app)/animals/animal-more";
@@ -175,22 +176,12 @@ export default async function AnimalDetailPage({
 
       <section className="min-w-0">
         <HomeSectionTitle kicker="ALBUM" title="アルバム" tone="mist" />
-        {animal.photoUrl ? (
-          <div className="overflow-hidden rounded-[1.25rem] bg-[#efeaf0]">
-            <AnimalPhoto
-              src={animal.photoUrl}
-              alt={animal.name}
-              className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
-            />
-            {latest ? (
-              <p className="bg-[#f7f3f6] px-4 py-3 text-sm text-ink/70">
-                {latest.weighedOn} / {formatGrams(latest.weightG)}
-              </p>
-            ) : null}
-          </div>
-        ) : (
-          <p className="text-sm text-white/40">写真はまだありません。</p>
-        )}
+        <p className="mb-3 text-sm leading-6 text-white/40">
+          表紙にした写真が、みんなのクレスに表示されます。
+        </p>
+        <Suspense fallback={<AnimalDetailDeferredFallback />}>
+          <AnimalAlbum animal={animal} />
+        </Suspense>
       </section>
 
       <AnimalMore value={cadenceLabel(animal.checkEveryDays) ?? "間隔未設定"}>

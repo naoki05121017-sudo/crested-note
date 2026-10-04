@@ -16,6 +16,7 @@ import {
 import { SEX_LABEL } from "@/lib/db/labels";
 import { formatGenotypeLabel } from "@/lib/genetics";
 import { growthPoints, latestWeight } from "@/lib/stats/compare";
+import { ageInMonths, todayIso } from "@/lib/stats/math";
 
 export const dynamic = "force-dynamic";
 
@@ -93,9 +94,14 @@ export default async function PublicAnimalPage({
 
       <section className="min-w-0">
         <p className="nc-section-kicker nc-tone-lilac">GROWTH</p>
-        <h2 className="mt-1 text-[1.45rem] font-semibold tracking-tight text-white">成長</h2>
+        <h2 className="mt-1 text-[1.45rem] font-semibold tracking-tight text-white">この子の成長</h2>
         <div className="mt-4 rounded-[1.25rem] bg-[#f7f3f6] p-4 text-ink">
-          <GrowthChart mine={growthPoints(animal, weights)} average={[]} />
+          <GrowthChart
+            mine={growthPoints(animal, weights)}
+            average={[]}
+            currentG={latest?.weightG ?? null}
+            ageMonths={ageInMonths(animal.hatchDate, todayIso())}
+          />
         </div>
       </section>
 
@@ -129,6 +135,7 @@ export default async function PublicAnimalPage({
         slug={animal.shareSlug}
         comments={comments}
         signedIn={Boolean(viewer)}
+        canReply={Boolean(viewer && ownerId && viewer.id === ownerId)}
       />
       {viewer ? null : (
         <section className="min-w-0">

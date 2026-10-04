@@ -18,20 +18,34 @@ function CommentThread({
   slug,
   animalId,
   signedIn,
+  canReply,
+  compact,
 }: {
   comment: PublicComment;
   replies: PublicComment[];
   slug: string;
   animalId: string;
   signedIn: boolean;
+  canReply: boolean;
+  compact: boolean;
 }) {
+  const nameClass = compact ? "text-[13px] text-muted" : "text-[13px] text-white/45";
+  const bodyClass = compact
+    ? "mt-1 whitespace-pre-wrap text-[15px] leading-6 text-ink"
+    : "mt-1 whitespace-pre-wrap text-[15px] leading-6 text-white/80";
+  const deletedClass = compact ? "mt-1 text-sm text-muted" : "mt-1 text-sm text-white/32";
+  const actionClass = compact
+    ? "text-xs text-muted underline-offset-2 hover:underline"
+    : "text-xs text-white/35 underline-offset-2 hover:underline";
+  const author = comment.isOwner ? "飼い主" : comment.nickname;
+
   return (
-    <li className="border-b border-white/8 py-4 last:border-0">
-      <p className="text-[13px] text-white/45">{comment.nickname}</p>
+    <li className={compact ? "border-b border-black/8 py-4 last:border-0" : "border-b border-white/8 py-4 last:border-0"}>
+      <p className={nameClass}>{author}</p>
       {comment.deleted ? (
-        <p className="mt-1 text-sm text-white/32">削除されました</p>
+        <p className={deletedClass}>削除されました</p>
       ) : (
-        <p className="mt-1 whitespace-pre-wrap text-[15px] leading-6 text-white/80">{comment.body}</p>
+        <p className={bodyClass}>{comment.body}</p>
       )}
       {!comment.deleted && signedIn ? (
         <div className="mt-3 flex min-w-0 flex-wrap gap-3">
@@ -39,7 +53,7 @@ function CommentThread({
             <MutationForm action={deletePublicComment}>
               <input type="hidden" name="commentId" value={comment.id} />
               <input type="hidden" name="slug" value={slug} />
-              <PendingSubmitButton pendingLabel="削除中…" className="text-xs text-white/35 underline-offset-2 hover:underline">
+              <PendingSubmitButton pendingLabel="削除中…" className={actionClass}>
                 削除
               </PendingSubmitButton>
             </MutationForm>
@@ -54,7 +68,11 @@ function CommentThread({
               <select
                 id={`reason-${comment.id}`}
                 name="reason"
-                className="max-w-[7.5rem] rounded-md border border-white/10 bg-transparent px-1 py-1 text-xs text-white/55"
+                className={
+                  compact
+                    ? "max-w-[7.5rem] rounded-md border border-black/10 bg-transparent px-1 py-1 text-xs text-ink"
+                    : "max-w-[7.5rem] rounded-md border border-white/10 bg-transparent px-1 py-1 text-xs text-white/55"
+                }
               >
                 {COMMENT_REPORT_REASONS.map((reason) => (
                   <option key={reason} value={reason}>
@@ -62,7 +80,7 @@ function CommentThread({
                   </option>
                 ))}
               </select>
-              <PendingSubmitButton pendingLabel="送信中…" className="text-xs text-white/35 underline-offset-2 hover:underline">
+              <PendingSubmitButton pendingLabel="送信中…" className={actionClass}>
                 通報
               </PendingSubmitButton>
             </MutationForm>
@@ -70,7 +88,7 @@ function CommentThread({
         </div>
       ) : null}
       {replies.length > 0 ? (
-        <ul className="mt-3 border-l border-white/10 pl-4">
+        <ul className={compact ? "mt-3 border-l border-black/10 pl-4" : "mt-3 border-l border-white/10 pl-4"}>
           {replies.map((reply) => (
             <CommentThread
               key={reply.id}
@@ -79,16 +97,18 @@ function CommentThread({
               slug={slug}
               animalId={animalId}
               signedIn={signedIn}
+              canReply={false}
+              compact={compact}
             />
           ))}
         </ul>
       ) : null}
-      {signedIn && !comment.parentId && !comment.deleted ? (
+      {canReply && signedIn && !comment.parentId && !comment.deleted ? (
         <MutationForm action={addPublicComment} className="mt-3">
           <input type="hidden" name="animalId" value={animalId} />
           <input type="hidden" name="slug" value={slug} />
           <input type="hidden" name="parentId" value={comment.id} />
-          <label className="grid gap-1 text-xs text-white/40">
+          <label className={compact ? "grid gap-1 text-xs text-muted" : "grid gap-1 text-xs text-white/40"}>
             返信
             <input
               name="body"
@@ -112,11 +132,15 @@ export function PublicCommentList({
   slug,
   comments,
   signedIn,
+  canReply = false,
+  compact = false,
 }: {
   animalId: string;
   slug: string;
   comments: PublicComment[];
   signedIn: boolean;
+  canReply?: boolean;
+  compact?: boolean;
 }) {
   const roots = comments.filter((row) => !row.parentId);
   const byParent = new Map<string, PublicComment[]>();
@@ -129,10 +153,16 @@ export function PublicCommentList({
 
   return (
     <section id="comments" className="min-w-0">
-      <p className="nc-section-kicker nc-tone-blush">COMMENTS</p>
-      <h2 className="mt-1 text-[1.45rem] font-semibold tracking-tight text-white">コメント</h2>
+      {compact ? null : (
+        <>
+          <p className="nc-section-kicker nc-tone-blush">COMMENTS</p>
+          <h2 className="mt-1 text-[1.45rem] font-semibold tracking-tight text-white">コメント</h2>
+        </>
+      )}
       {roots.length === 0 ? (
-        <p className="mt-4 text-sm leading-6 text-white/40">まだコメントはありません。</p>
+        <p className={compact ? "mt-4 text-sm leading-6 text-muted" : "mt-4 text-sm leading-6 text-white/40"}>
+          まだコメントはありません。
+        </p>
       ) : (
         <ul className="mt-2">
           {roots.map((comment) => (
@@ -143,6 +173,8 @@ export function PublicCommentList({
               slug={slug}
               animalId={animalId}
               signedIn={signedIn}
+              canReply={canReply}
+              compact={compact}
             />
           ))}
         </ul>
@@ -151,7 +183,7 @@ export function PublicCommentList({
         <MutationForm action={addPublicComment} className="mt-6">
           <input type="hidden" name="animalId" value={animalId} />
           <input type="hidden" name="slug" value={slug} />
-          <label className="grid gap-1 text-sm text-white/70">
+          <label className={compact ? "grid gap-1 text-sm text-ink/70" : "grid gap-1 text-sm text-white/70"}>
             コメント
             <textarea
               name="body"
@@ -167,7 +199,7 @@ export function PublicCommentList({
           </PendingSubmitButton>
         </MutationForm>
       ) : (
-        <p className="mt-6 text-sm text-white/40">
+        <p className={compact ? "mt-6 text-sm text-muted" : "mt-6 text-sm text-white/40"}>
           <Link href="/login" className="underline-offset-2 hover:underline">
             ログイン
           </Link>

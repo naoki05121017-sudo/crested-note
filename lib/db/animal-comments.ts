@@ -1,6 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { retryOnJwtIssuedAtFuture } from "@/lib/supabase/clock-skew-fetch";
-import { getPublicAnimalOwnerId } from "@/lib/db/public-gallery";
+import { getCommentableAnimalOwnerId } from "@/lib/db/public-gallery";
 import {
   parseCommentBody,
   parseCommentReportReason,
@@ -17,8 +17,18 @@ export type PublicComment = {
   createdAt: string;
   deleted: boolean;
   isMine: boolean;
+  isOwner: boolean;
   canDelete: boolean;
 };
+
+export function galleryReplyAllowed(
+  userId: string,
+  ownerId: string,
+  parentId?: string | null,
+): boolean {
+  if (!parentId) return true;
+  return userId === ownerId;
+}
 
 function missingTable(message: string): boolean {
   return /animal_comments|animal_comment_reports|schema cache/i.test(message);
@@ -28,7 +38,7 @@ export async function listPublicComments(
   animalId: string,
   viewerId: string | null,
 ): Promise<PublicComment[]> {
-  const ownerId = await getPublicAnimalOwnerId(animalId);
+  const ownerId = await getCommentableAnimalOwnerId(animalId);
   if (!ownerId) return [];
   const client = createAdminClient();
   const { data, error } = await retryOnJwtIssuedAtFuture(() =>
@@ -53,6 +63,7 @@ export async function listPublicComments(
       createdAt: String(row.created_at ?? ""),
       deleted,
       isMine: Boolean(viewerId && viewerId === authorId),
+      isOwner: authorId === ownerId,
       canDelete: Boolean(viewerId && (viewerId === authorId || viewerId === ownerId)),
     };
   });
@@ -67,10 +78,13 @@ export async function insertPublicComment(options: {
 }): Promise<void> {
   const body = parseCommentBody(options.body);
   if (!body) throw new Error("1〜500字で入力してください。");
-  const ownerId = await getPublicAnimalOwnerId(options.animalId);
+  const ownerId = await getCommentableAnimalOwnerId(options.animalId);
   if (!ownerId) throw new Error("この個体にはコメントできません。");
   const client = createAdminClient();
   let parentId: string | null = options.parentId?.trim() || null;
+  if (parentId && !galleryReplyAllowed(options.userId, ownerId, parentId)) {
+    throw new Error("返信できるのは飼い主だけです。");
+  }
   if (parentId) {
     const { data: parent, error: parentError } = await retryOnJwtIssuedAtFuture(() =>
       client
@@ -118,7 +132,7 @@ export async function softDeletePublicComment(options: {
   );
   if (error) throw new Error(`コメントを削除できません: ${error.message}`);
   if (!data || data.deleted_at) throw new Error("コメントが見つかりません。");
-  const ownerId = await getPublicAnimalOwnerId(String(data.animal_id));
+  const ownerId = await getCommentableAnimalOwnerId(String(data.animal_id));
   if (options.userId !== String(data.user_id) && options.userId !== ownerId) {
     throw new Error("このコメントは削除できません。");
   }
@@ -150,7 +164,7 @@ export async function reportPublicComment(options: {
   );
   if (error) throw new Error(`通報できません: ${error.message}`);
   if (!data) throw new Error("コメントが見つかりません。");
-  const ownerId = await getPublicAnimalOwnerId(String(data.animal_id));
+  const ownerId = await getCommentableAnimalOwnerId(String(data.animal_id));
   if (!ownerId) throw new Error("このコメントは通報できません。");
   const { error: insertError } = await retryOnJwtIssuedAtFuture(() =>
     client.from("animal_comment_reports").insert({

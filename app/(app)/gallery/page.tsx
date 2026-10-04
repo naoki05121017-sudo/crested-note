@@ -14,8 +14,8 @@ export default async function GalleryPage({
 }) {
   const params = await searchParams;
   const filters = parseGalleryFilters(params);
-  const listed = await listPublicGalleryPage(filters);
   const viewer = await getSessionUser();
+  const listed = await listPublicGalleryPage(filters, viewer?.id ?? null);
   const pageCount = Math.max(1, Math.ceil(listed.total / listed.pageSize));
 
   return (
@@ -23,14 +23,14 @@ export default async function GalleryPage({
       <PageHeader
         kicker="GALLERY"
         title="みんなのクレス"
-        description="登録されている生存個体です。公開個体は詳細ページを見られます。"
+        description="いまのこの子を、そっと見せ合う場所。公開個体は詳細も見られます。"
       />
       {viewer ? null : (
         <Link href="/signup" className="nc-btn inline-flex min-h-12 w-full sm:w-auto">
           無料ではじめる
         </Link>
       )}
-      <PublicGalleryList cards={listed.cards} />
+      <PublicGalleryList cards={listed.cards} signedIn={Boolean(viewer)} />
       {pageCount > 1 ? (
         <nav className="flex items-center justify-between text-sm text-white/45" aria-label="ページ">
           {listed.page > 1 ? (

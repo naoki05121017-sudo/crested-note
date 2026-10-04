@@ -16,6 +16,7 @@ describe("gallery filters", () => {
 
 describe("gallery card DTO", () => {
   const privateRow = {
+    id: "animal-private",
     isPublic: false,
     name: "非公開レオ",
     sex: "male" as const,
@@ -29,6 +30,7 @@ describe("gallery card DTO", () => {
   it("omits href, nickname, and private identifiers for unpublished animals but keeps the cover photo", () => {
     const card = toGalleryCard(privateRow);
     expect(card).toEqual({
+      id: "animal-private",
       name: "非公開レオ",
       sex: "male",
       morphLabel: "ダルト",
@@ -36,6 +38,10 @@ describe("gallery card DTO", () => {
       weightG: 12,
       photoUrl: "https://example.com/secret.jpg",
       href: null,
+      likeCount: 0,
+      likedByMe: false,
+      commentCount: 0,
+      canReply: false,
     });
     expect(card.href).toBeNull();
     expect(JSON.stringify(card)).not.toContain("secret-slug");
@@ -48,18 +54,24 @@ describe("gallery card DTO", () => {
     expect(
       toGalleryCard({
         ...privateRow,
+        id: "animal-public",
         isPublic: true,
         photoUrl: "https://example.com/cover.jpg",
         shareSlug: "open-slug",
       }),
     ).toEqual({
+      id: "animal-public",
       name: "非公開レオ",
       sex: "male",
       morphLabel: "ダルト",
-      nickname: "なお",
+      nickname: "",
       weightG: 12,
       photoUrl: "https://example.com/cover.jpg",
       href: "/p/open-slug",
+      likeCount: 0,
+      likedByMe: false,
+      commentCount: 0,
+      canReply: false,
     });
   });
 
@@ -79,6 +91,7 @@ describe("login gallery preview", () => {
   it("keeps only public animals that have a photo and drops private fields", () => {
     const preview = loginGalleryPreviewCards([
       toGalleryCard({
+        id: "g1",
         isPublic: false,
         name: "非公開レオ",
         sex: "male",
@@ -89,6 +102,7 @@ describe("login gallery preview", () => {
         weightG: 12,
       }),
       toGalleryCard({
+        id: "g2",
         isPublic: true,
         name: "公開リリー",
         sex: "female",
@@ -99,6 +113,7 @@ describe("login gallery preview", () => {
         weightG: 38,
       }),
       toGalleryCard({
+        id: "g3",
         isPublic: true,
         name: "写真なし",
         sex: "unknown",
@@ -109,6 +124,7 @@ describe("login gallery preview", () => {
         weightG: null,
       }),
       toGalleryCard({
+        id: "g4",
         isPublic: true,
         name: "公開ソラ",
         sex: "male",
@@ -119,6 +135,7 @@ describe("login gallery preview", () => {
         weightG: 41,
       }),
       toGalleryCard({
+        id: "g5",
         isPublic: true,
         name: "公開モカ",
         sex: "female",
@@ -129,6 +146,7 @@ describe("login gallery preview", () => {
         weightG: 33,
       }),
       toGalleryCard({
+        id: "g6",
         isPublic: true,
         name: "公開4匹目",
         sex: "male",

@@ -17,6 +17,7 @@ import {
   removeManagedAnimalPhoto,
   uploadAnimalPhoto,
 } from "@/lib/db/animal-photo-storage";
+import { archiveAnimalCoverPhoto, setOwnedGalleryCover } from "@/lib/db/gallery-cover";
 import { parentSexAssignmentError } from "@/lib/db/parent-sex";
 import { replaceGenes } from "@/lib/db/genes";
 import { getAnimal, getSettings } from "@/lib/db/queries";
@@ -241,9 +242,9 @@ export async function updateAnimal(id: string, formData: FormData) {
     const genes = await replaceOwnedAnimalGenes(id, fields.genotype);
     await updateOwnedAnimal(user.id, next, genes);
     await syncOwnedCrestLinkParents(next);
-    await discardPreviousAnimalPhoto(previousPhotoUrl, photo.photoUrl, id).catch(
-      () => undefined,
-    );
+    if (previousPhotoUrl && previousPhotoUrl !== photo.photoUrl) {
+      await archiveAnimalCoverPhoto(id, previousPhotoUrl).catch(() => undefined);
+    }
   } catch (error) {
     if (uploaded) {
       await removeManagedAnimalPhoto(uploaded).catch(() => undefined);
@@ -345,4 +346,16 @@ export async function deleteWeight(animalId: string, weightId: string) {
   }
   revalidateApp(`/animals/${animalId}`);
   return actionOk(`/animals/${animalId}`);
+}
+
+export async function setGalleryCover(formData: FormData) {
+  const animalId = textField(formData, "animalId");
+  try {
+    const user = await requireAppUser();
+    await setOwnedGalleryCover(user.id, animalId, textField(formData, "photoId"));
+  } catch (error) {
+    return actionError(error, "表紙写真を変更できませんでした。");
+  }
+  revalidateApp("/gallery", "/animals", `/animals/${animalId}`);
+  return actionOk();
 }

@@ -129,13 +129,10 @@ export default async function ComparePage({
             （近い月齢・同じ性別・同じモルフ）。順位は表示しません。データが少ないときは平均を出しません。
           </p>
           <Card>
-            <div className="mb-3 flex flex-wrap gap-4 text-sm">
-              <span>黒：この個体</span>
-              <span className="text-accent-strong">緑：同条件の平均</span>
-            </div>
             <GrowthChart
               mine={comparison.mineCurve}
               average={comparison.averageCurve}
+              currentG={comparison.mineCurve[comparison.mineCurve.length - 1]?.weightG ?? null}
             />
           </Card>
           <Link href={`/animals/${animal.id}`} className="nc-btn-ghost w-fit">

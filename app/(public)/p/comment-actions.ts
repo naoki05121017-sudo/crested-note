@@ -30,8 +30,8 @@ export async function addPublicComment(formData: FormData) {
   } catch (error) {
     return actionError(error, "コメントできませんでした。");
   }
-  revalidateApp(commentPath(slug));
-  return actionOk(commentPath(slug));
+  revalidateApp(commentPath(slug), "/gallery");
+  return slug ? actionOk(commentPath(slug)) : actionOk();
 }
 
 export async function deletePublicComment(formData: FormData) {
@@ -42,8 +42,8 @@ export async function deletePublicComment(formData: FormData) {
       commentId: textField(formData, "commentId"),
       userId: user.id,
     });
-    revalidateApp(commentPath(nextSlug || slug));
-    return actionOk(commentPath(nextSlug || slug));
+    revalidateApp(commentPath(slug), commentPath(nextSlug), "/gallery");
+    return slug ? actionOk(commentPath(slug)) : actionOk();
   } catch (error) {
     return actionError(error, "削除できませんでした。");
   }
@@ -58,8 +58,8 @@ export async function reportPublicCommentAction(formData: FormData) {
       reporterId: user.id,
       reason: textField(formData, "reason"),
     });
-    revalidateApp(commentPath(nextSlug || slug));
-    return actionOk(commentPath(nextSlug || slug));
+    revalidateApp(commentPath(slug), commentPath(nextSlug), "/gallery");
+    return slug ? actionOk(commentPath(slug)) : actionOk();
   } catch (error) {
     return actionError(error, "通報できませんでした。");
   }

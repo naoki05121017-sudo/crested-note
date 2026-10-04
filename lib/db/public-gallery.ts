@@ -8,6 +8,7 @@ import {
   publicNickname,
   type AlbumPhoto,
 } from "@/lib/community/album-comments";
+import { likeCountsByAnimal, likedAnimalIds } from "@/lib/db/animal-likes";
 import { SEXES, type Sex } from "@/lib/db/types";
 
 export { GALLERY_PAGE_SIZE };
@@ -19,6 +20,7 @@ export type GalleryFilters = {
 };
 
 export type GalleryCard = {
+  id: string;
   name: string;
   sex: Sex;
   morphLabel: string;
@@ -26,6 +28,10 @@ export type GalleryCard = {
   weightG: number | null;
   photoUrl: string | null;
   href: string | null;
+  likeCount: number;
+  likedByMe: boolean;
+  commentCount: number;
+  canReply: boolean;
 };
 
 export type PublicParent = {
@@ -40,6 +46,7 @@ function asSex(value: unknown): Sex {
 }
 
 export function toGalleryCard(input: {
+  id: string;
   isPublic: boolean;
   name: string;
   sex: Sex;
@@ -48,16 +55,25 @@ export function toGalleryCard(input: {
   shareSlug: string;
   nickname: string;
   weightG: number | null;
+  likeCount?: number;
+  likedByMe?: boolean;
+  commentCount?: number;
+  canReply?: boolean;
 }): GalleryCard {
   const listedPublic = input.isPublic && Boolean(input.shareSlug.trim());
   return {
+    id: input.id,
     name: input.name,
     sex: input.sex,
     morphLabel: input.morphLabel,
-    nickname: listedPublic ? input.nickname : "",
+    nickname: "",
     weightG: input.weightG,
     photoUrl: input.photoUrl.trim() ? input.photoUrl : null,
     href: listedPublic ? `/p/${input.shareSlug}` : null,
+    likeCount: input.likeCount ?? 0,
+    likedByMe: Boolean(input.likedByMe),
+    commentCount: input.commentCount ?? 0,
+    canReply: Boolean(input.canReply),
   };
 }
 
@@ -144,7 +160,10 @@ async function latestWeightsByAnimal(animalIds: string[]): Promise<Map<string, n
   return map;
 }
 
-export async function listPublicGalleryPage(filters: GalleryFilters): Promise<{
+export async function listPublicGalleryPage(
+  filters: GalleryFilters,
+  viewerId?: string | null,
+): Promise<{
   cards: GalleryCard[];
   total: number;
   page: number;
@@ -168,22 +187,28 @@ export async function listPublicGalleryPage(filters: GalleryFilters): Promise<{
   if (error) throw new Error(`個体を読めません: ${error.message}`);
   const rows = data ?? [];
   const ids = rows.map((row) => String(row.id));
-  const userIds = [...new Set(rows.map((row) => String(row.user_id)))];
-  const [nicks, weights] = await Promise.all([
-    nicknamesByUserId(userIds),
+  const [weights, likes, liked, comments] = await Promise.all([
     latestWeightsByAnimal(ids),
+    likeCountsByAnimal(ids),
+    likedAnimalIds(ids, viewerId),
+    commentCountsByAnimal(ids),
   ]);
   return {
     cards: rows.map((row) =>
       toGalleryCard({
+        id: String(row.id),
         isPublic: Boolean(row.is_public),
         name: String(row.name ?? ""),
         sex: asSex(row.sex),
         morphLabel: String(row.morph_label ?? ""),
         photoUrl: String(row.photo_url ?? ""),
         shareSlug: String(row.share_slug ?? ""),
-        nickname: nicks.get(String(row.user_id)) ?? publicNickname(""),
+        nickname: "",
         weightG: weights.get(String(row.id)) ?? null,
+        likeCount: likes.get(String(row.id)) ?? 0,
+        likedByMe: liked.has(String(row.id)),
+        commentCount: comments.get(String(row.id)) ?? 0,
+        canReply: Boolean(viewerId && viewerId === String(row.user_id)),
       }),
     ),
     total: count ?? rows.length,
@@ -259,6 +284,54 @@ export async function getPublicAnimalOwnerId(animalId: string): Promise<string |
   if (error) throw new Error(`animals を読めません: ${error.message}`);
   if (!data?.is_public) return null;
   return String(data.user_id);
+}
+
+export async function getCommentableAnimalOwnerId(animalId: string): Promise<string | null> {
+  const client = createAdminClient();
+  const { data, error } = await retryOnJwtIssuedAtFuture(() =>
+    client
+      .from("animals")
+      .select("user_id, is_public, status")
+      .eq("id", animalId)
+      .maybeSingle(),
+  );
+  if (error) throw new Error(`animals を読めません: ${error.message}`);
+  if (!data) return null;
+  if (data.is_public) return String(data.user_id);
+  if (LIVING_STATUSES.includes(data.status as (typeof LIVING_STATUSES)[number])) {
+    return String(data.user_id);
+  }
+  return null;
+}
+
+async function commentCountsByAnimal(animalIds: string[]): Promise<Map<string, number>> {
+  const map = new Map<string, number>();
+  if (animalIds.length === 0) return map;
+  const client = createAdminClient();
+  const rows = (
+    await Promise.all(
+      chunkIds(animalIds).map((part) =>
+        retryOnJwtIssuedAtFuture(() =>
+          client
+            .from("animal_comments")
+            .select("animal_id, deleted_at")
+            .in("animal_id", part),
+        ),
+      ),
+    )
+  ).flatMap((result) => {
+    if (result.error) {
+      if (/animal_comments|schema cache/i.test(result.error.message)) return [];
+      throw new Error(`コメントを読めません: ${result.error.message}`);
+    }
+    return result.data ?? [];
+  });
+  for (const row of rows) {
+    if (row.deleted_at) continue;
+    const id = String(row.animal_id);
+    map.set(id, (map.get(id) ?? 0) + 1);
+  }
+  return map;
 }
 
 export async function listPublicParents(

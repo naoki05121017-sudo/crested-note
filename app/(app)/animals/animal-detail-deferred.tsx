@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { deleteWeight } from "@/app/(app)/animals/actions";
+import { deleteWeight, setGalleryCover } from "@/app/(app)/animals/actions";
+import { AnimalPhoto } from "@/app/components/animal-photo";
+import { listAlbumPhotosForAnimal } from "@/lib/db/public-gallery";
 import { MutationForm } from "@/app/components/mutation-form";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { GrowthChart } from "@/app/components/growth-chart";
@@ -15,8 +17,8 @@ import {
 import { fetchGrowthGuideMonths } from "@/lib/db/stats-rpc";
 import { breedingsForAnimal, pedigreeOf } from "@/lib/db/queries";
 import { animalTitle, BREEDING_STATUS_LABEL } from "@/lib/db/labels";
-import { growthPoints } from "@/lib/stats/compare";
-import { todayIso } from "@/lib/stats/math";
+import { growthPoints, latestWeight } from "@/lib/stats/compare";
+import { ageInMonths, todayIso } from "@/lib/stats/math";
 import type { Animal, WeightLogRecord } from "@/lib/db/types";
 
 function PedigreeLink({
@@ -69,15 +71,19 @@ export async function AnimalGrowthChart({
     weightsPromise,
     fetchGrowthGuideMonths(),
   ]);
+  const latest = latestWeight(weights);
+  const change = latestWeightChange(weights);
   return (
     <section className="min-w-0">
-      <HomeSectionTitle kicker="GROWTH" title="成長" tone="lilac" />
-      <p className="mb-3 text-sm leading-6 text-white/40">参考目安には個体差があります</p>
+      <HomeSectionTitle kicker="GROWTH" title="この子の成長" tone="lilac" />
       <div className="nc-panel p-4 text-ink">
         <GrowthChart
           mine={growthPoints(animal, weights)}
           average={[]}
           guide={growthGuideSeries(guideMonths)}
+          currentG={latest?.weightG ?? null}
+          previousG={change?.previous.weightG ?? null}
+          ageMonths={ageInMonths(animal.hatchDate, todayIso())}
         />
       </div>
     </section>
@@ -201,5 +207,42 @@ export async function AnimalPedigreeAndBreedings({ animalId }: { animalId: strin
         </section>
       ) : null}
     </>
+  );
+}
+
+export async function AnimalAlbum({ animal }: { animal: Animal }) {
+  const photos = await listAlbumPhotosForAnimal(animal.id, animal.photoUrl);
+  if (photos.length === 0) {
+    return <p className="text-sm text-white/40">写真はまだありません。</p>;
+  }
+  return (
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {photos.map((photo) => (
+        <li key={photo.id} className="overflow-hidden rounded-[1.25rem] bg-[#efeaf0]">
+          <AnimalPhoto
+            src={photo.url}
+            alt=""
+            loading="lazy"
+            className="aspect-square w-full object-cover"
+          />
+          <div className="bg-[#f7f3f6] px-3 py-2">
+            {photo.source === "cover" ? (
+              <p className="text-xs text-ink/55">表紙</p>
+            ) : (
+              <MutationForm action={setGalleryCover}>
+                <input type="hidden" name="animalId" value={animal.id} />
+                <input type="hidden" name="photoId" value={photo.id} />
+                <PendingSubmitButton
+                  pendingLabel="変更中…"
+                  className="h-9 min-h-9 w-full rounded-full bg-white px-3 text-xs font-medium text-ink"
+                >
+                  表紙にする
+                </PendingSubmitButton>
+              </MutationForm>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
