@@ -1,6 +1,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { retryOnJwtIssuedAtFuture } from "@/lib/supabase/clock-skew-fetch";
 import { getCommentableAnimalOwnerId } from "@/lib/db/public-gallery";
+import { insertAnimalNotification } from "@/lib/db/animal-notifications";
 import {
   parseCommentBody,
   parseCommentReportReason,
@@ -82,6 +83,7 @@ export async function insertPublicComment(options: {
   if (!ownerId) throw new Error("この個体にはコメントできません。");
   const client = createAdminClient();
   let parentId: string | null = options.parentId?.trim() || null;
+  let parentAuthorId: string | null = null;
   if (parentId && !galleryReplyAllowed(options.userId, ownerId, parentId)) {
     throw new Error("返信できるのは飼い主だけです。");
   }
@@ -89,7 +91,7 @@ export async function insertPublicComment(options: {
     const { data: parent, error: parentError } = await retryOnJwtIssuedAtFuture(() =>
       client
         .from("animal_comments")
-        .select("id, animal_id, parent_id")
+        .select("id, animal_id, parent_id, user_id")
         .eq("id", parentId)
         .maybeSingle(),
     );
@@ -97,12 +99,14 @@ export async function insertPublicComment(options: {
     if (!parent || String(parent.animal_id) !== options.animalId || parent.parent_id) {
       throw new Error("このコメントには返信できません。");
     }
+    parentAuthorId = String(parent.user_id);
   }
   const nickname = storedDisplayName(options.displayName);
   if (!nickname) throw new Error("ニックネームを設定してください。");
+  const commentId = newId();
   const { error } = await retryOnJwtIssuedAtFuture(() =>
     client.from("animal_comments").insert({
-      id: newId(),
+      id: commentId,
       animal_id: options.animalId,
       user_id: options.userId,
       parent_id: parentId,
@@ -115,6 +119,23 @@ export async function insertPublicComment(options: {
       throw new Error("コメント機能の準備中です。");
     }
     throw new Error(`コメントを保存できません: ${error.message}`);
+  }
+  if (parentId) {
+    await insertAnimalNotification({
+      recipientId: parentAuthorId ?? "",
+      actorId: options.userId,
+      animalId: options.animalId,
+      type: "reply",
+      commentId,
+    }).catch(() => undefined);
+  } else {
+    await insertAnimalNotification({
+      recipientId: ownerId,
+      actorId: options.userId,
+      animalId: options.animalId,
+      type: "comment",
+      commentId,
+    }).catch(() => undefined);
   }
 }
 

@@ -11,6 +11,9 @@ import { ThemeSettings } from "@/app/components/theme-settings";
 import { getSettings } from "@/lib/db/queries";
 import { NICKNAME_MAX_LEN } from "@/lib/community/album-comments";
 import { PREFECTURES } from "@/lib/db/labels";
+import { getSessionUser } from "@/lib/auth/session";
+import { countUnreadNotifications } from "@/lib/db/animal-notifications";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "設定" };
@@ -24,9 +27,13 @@ export default async function SettingsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const settings = await getSettings();
   const params = await searchParams;
   const sent = params.sent === "1";
+  const viewer = await getSessionUser();
+  const [settings, unread] = await Promise.all([
+    getSettings(),
+    viewer ? countUnreadNotifications(viewer.id) : Promise.resolve(0),
+  ]);
 
   return (
     <div className="flex flex-col gap-8">
@@ -121,6 +128,19 @@ export default async function SettingsPage({
       <section>
         <SectionLabel>通知</SectionLabel>
         <Card>
+          <Link href="/notifications" className="flex min-h-14 items-center justify-between gap-3">
+            <span className="min-w-0">
+              <span className="block text-sm font-medium">アプリ内通知</span>
+              <span className="mt-1 block text-sm leading-6 text-muted">
+                いいねとコメント
+              </span>
+            </span>
+            <span className="shrink-0 text-sm tabular-nums text-ink/55">
+              {unread > 0 ? `未読 ${unread}` : "開く"}
+            </span>
+          </Link>
+        </Card>
+        <Card className="mt-3">
           <PushSettingsCard />
         </Card>
       </section>

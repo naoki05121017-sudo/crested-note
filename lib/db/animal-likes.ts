@@ -1,6 +1,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { retryOnJwtIssuedAtFuture } from "@/lib/supabase/clock-skew-fetch";
 import { chunkIds } from "@/lib/db/supabase-page";
+import { insertAnimalNotification } from "@/lib/db/animal-notifications";
 
 const LIVING_STATUSES = ["active", "breeding"] as const;
 
@@ -73,7 +74,7 @@ export async function toggleLivingAnimalLike(
   if (!animalId || !userId) throw new Error("いいねできません。");
   const client = createAdminClient();
   const { data: animal, error: animalError } = await retryOnJwtIssuedAtFuture(() =>
-    client.from("animals").select("id, status").eq("id", animalId).maybeSingle(),
+    client.from("animals").select("id, status, user_id").eq("id", animalId).maybeSingle(),
   );
   if (animalError) throw new Error(`個体を読めません: ${animalError.message}`);
   if (!animal || !LIVING_STATUSES.includes(animal.status as (typeof LIVING_STATUSES)[number])) {
@@ -108,6 +109,12 @@ export async function toggleLivingAnimalLike(
       if (missingLikesTable(error.message)) throw new Error("いいね機能の準備中です。");
       throw new Error(`いいねを保存できません: ${error.message}`);
     }
+    await insertAnimalNotification({
+      recipientId: String(animal.user_id),
+      actorId: userId,
+      animalId,
+      type: "like",
+    }).catch(() => undefined);
   }
 
   const counts = await likeCountsByAnimal([animalId]);

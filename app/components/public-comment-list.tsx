@@ -40,7 +40,14 @@ function CommentThread({
   const author = comment.isOwner ? "飼い主" : comment.nickname;
 
   return (
-    <li className={compact ? "border-b border-black/8 py-4 last:border-0" : "border-b border-white/8 py-4 last:border-0"}>
+    <li
+      id={`comment-${comment.id}`}
+      className={
+        compact
+          ? "scroll-mt-24 border-b border-black/8 py-4 last:border-0"
+          : "scroll-mt-24 border-b border-white/8 py-4 last:border-0"
+      }
+    >
       <p className={nameClass}>{author}</p>
       {comment.deleted ? (
         <p className={deletedClass}>削除されました</p>

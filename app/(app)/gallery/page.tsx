@@ -24,6 +24,13 @@ export default async function GalleryPage({
         kicker="GALLERY"
         title="みんなのクレス"
         description="いまのこの子を、そっと見せ合う場所。公開個体は詳細も見られます。"
+        actions={
+          viewer ? (
+            <Link href="/notifications" className="nc-btn-ghost min-h-11">
+              通知
+            </Link>
+          ) : null
+        }
       />
       {viewer ? null : (
         <Link href="/signup" className="nc-btn inline-flex min-h-12 w-full sm:w-auto">
