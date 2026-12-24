@@ -1166,3 +1166,9 @@ img { transition: transform 0.4s ease; }
 a:hover img, a:active img { transform: scale(1.03); }
 main { animation: ncFadeUp 0.35s ease both; }
 @keyframes ncFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Soft gradient panels, no hard boxes */
+html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { background: linear-gradient(160deg, #ffffff 0%, #f3f0e8 100%); border-color: transparent; box-shadow: 0 10px 30px rgba(90,80,60,0.08); }
+.nc-today { background: linear-gradient(150deg, #efe9dc 0%, #e2d9c6 55%, #d8cdb4 100%) !important; }
+.nc-today .nc-btn-ghost { background: rgba(255,255,255,0.65); border-color: transparent; }
+.nc-btn { background: linear-gradient(135deg, #2b2b2b, #181818) !important; }
