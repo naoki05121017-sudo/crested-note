@@ -140,7 +140,7 @@ export function MobileAppNav() {
                     href={item.href}
                     prefetch={false}
                     className={`flex min-h-14 items-center gap-3 rounded-[0.9rem] px-3 py-2 text-sm ${
-                      isActivePath(pathname, item.href) ? "bg-[#f4d5e2]" : "hover:bg-white/70"
+                      isActivePath(pathname, item.href) ? "bg-[#17141c]/8" : "hover:bg-white/70"
                     }`}
                   >
                     <item.icon />
@@ -196,7 +196,7 @@ export function MobileAppNav() {
                   prefetch
                   onPointerDown={() => setPendingHref(tab.href)}
                   className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 px-1 py-2 text-[10px] tracking-wide ${
-                    active ? "text-[#f4d5e2]" : "text-white/40"
+                    active ? "nc-tab-active font-semibold" : "text-white/40"
                   }`}
                 >
                   <TabLabel label={tab.label} Icon={tab.icon} />
@@ -208,7 +208,7 @@ export function MobileAppNav() {
             <button
               type="button"
               className={`flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 px-1 py-2 text-[10px] tracking-wide ${
-                moreActive || open ? "text-[#f4d5e2]" : "text-white/40"
+                moreActive || open ? "nc-tab-active font-semibold" : "text-white/40"
               }`}
               aria-expanded={open}
               onClick={() => setOpen((value) => !value)}

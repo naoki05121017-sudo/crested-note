@@ -141,7 +141,7 @@ export function AnimalsCollection({
             aria-pressed={view === "card"}
             onClick={() => choose("card")}
             className={`inline-flex min-h-8 items-center justify-center rounded-full px-3 text-[11px] ${
-              view === "card" ? "bg-[#f4d5e2] text-[#17141c]" : "text-white/45"
+              view === "card" ? "bg-[#17141c] text-white" : "text-white/45"
             }`}
           >
             カード
@@ -151,7 +151,7 @@ export function AnimalsCollection({
             aria-pressed={view === "list"}
             onClick={() => choose("list")}
             className={`inline-flex min-h-8 items-center justify-center rounded-full px-3 text-[11px] ${
-              view === "list" ? "bg-[#f4d5e2] text-[#17141c]" : "text-white/45"
+              view === "list" ? "bg-[#17141c] text-white" : "text-white/45"
             }`}
           >
             リスト

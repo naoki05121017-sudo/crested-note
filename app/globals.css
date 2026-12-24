@@ -1062,3 +1062,6 @@ html.theme-dark .nc-input, html[data-theme="dark"] .nc-input {
   color: #f4eee8;
 }
 html.theme-dark .nc-input::placeholder, html[data-theme="dark"] .nc-input::placeholder { color: rgba(244, 238, 232, 0.45); }
+
+.nc-tab-active { color: #fff; }
+html.theme-light .nc-tab-active, html[data-theme="light"] .nc-tab-active { color: #17141c; }

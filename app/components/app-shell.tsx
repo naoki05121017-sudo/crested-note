@@ -279,8 +279,8 @@ function TopBar({
         href="/settings"
         className={
           homeQuiet
-            ? "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f4d5e2]/45 text-xs font-semibold text-[#17141c]/80"
-            : "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f4d5e2] text-sm font-semibold text-[#17141c]"
+            ? "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#17141c]/10 text-xs font-semibold text-[#17141c]"
+            : "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#17141c] text-sm font-semibold text-white"
         }
         aria-label={email ? `アカウント ${email}` : "設定"}
         title={email ?? "設定"}
