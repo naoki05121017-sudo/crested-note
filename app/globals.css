@@ -1234,3 +1234,5 @@ details { background: transparent !important; }
 html.theme-light details, html[data-theme="light"] details { background: #fff !important; color: #22241f !important; }
 html.theme-light summary, html[data-theme="light"] summary { color: #22241f !important; }
 html.theme-light h2, html.theme-light h3, html[data-theme="light"] h2, html[data-theme="light"] h3 { color: #22241f !important; opacity: 1 !important; }
+html.theme-light p, html.theme-light span, html.theme-light li, html[data-theme="light"] p, html[data-theme="light"] span, html[data-theme="light"] li { color: #22241f; }
+html.theme-light .text-muted, html[data-theme="light"] .text-muted { color: #5f665f !important; }
