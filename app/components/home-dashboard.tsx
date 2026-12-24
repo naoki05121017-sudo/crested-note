@@ -270,7 +270,7 @@ export function HomeDashboard({
         </section></>
       )}
 
-      <div className="mt-3 flex flex-col gap-3">
+      <div className="mt-3 grid grid-cols-2 gap-3">
       <section className="nc-panel min-w-0 px-4 py-4">
         <HomeSectionTitle kicker="WEIGHT" title="最新の体重" tone="mint" />
         {latestLogs.length === 0 ? (

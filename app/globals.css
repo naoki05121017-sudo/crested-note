@@ -1255,3 +1255,5 @@ html.theme-light h1, html.theme-light h2, html.theme-light h3, html[data-theme="
 html.theme-light .nc-today, html[data-theme="light"] .nc-today { position: relative; overflow: hidden; }
 html.theme-light .nc-today::after, html[data-theme="light"] .nc-today::after { content: "🌿"; position: absolute; right: 10px; top: 6px; font-size: 28px; opacity: .55; pointer-events: none; }
 html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { border-radius: 20px; }
+/* Material slots: set background-image when assets arrive */
+.nc-today { background-repeat: no-repeat; background-position: right top; background-size: 45% auto; }
