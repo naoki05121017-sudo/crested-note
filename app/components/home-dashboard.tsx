@@ -252,8 +252,8 @@ export function HomeDashboard({
           </div>
         </section>
       ) : (
-        <section className="nc-panel px-4 py-4">
-          <p className="text-xs font-bold tracking-[0.14em] text-[#c96c33]">TODAY</p>
+        <section className="nc-panel nc-today px-4 py-4">
+          <p className="text-xs font-bold tracking-[0.14em] text-[#e08a4c]">TODAY</p>
           <h1 className="mt-1 text-2xl font-extrabold">今日のクレス</h1>
           <p className="mt-1 text-sm text-muted">{animals.length}匹を飼育中</p>
           <div className="mt-4 grid grid-cols-2 gap-2">

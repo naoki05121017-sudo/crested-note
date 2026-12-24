@@ -1095,3 +1095,12 @@ html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { background: #ff
 .nc-section-kicker { font-weight: 700; letter-spacing: 0.14em; }
 .nc-tab-bar { background: #16211a; }
 html.theme-light .nc-tab-bar, html[data-theme="light"] .nc-tab-bar { background: #f3efe4; }
+
+/* Richer natural design */
+html.theme-light body, html[data-theme="light"] body { background: #e9e1cf; }
+html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { background: #fffdf6; border-color: rgba(28,46,34,0.22); box-shadow: 0 2px 0 rgba(28,46,34,0.08), 0 14px 30px rgba(28,46,34,0.10); }
+.nc-section-title h2, h1 { color: #16211a; }
+html.theme-dark .nc-section-title h2, html[data-theme="dark"] .nc-section-title h2 { color: #f3efe4; }
+.nc-today { background: #16211a !important; color: #f3efe4; border-color: #16211a !important; }
+.nc-today h1 { color: #f3efe4; }
+.nc-today .text-muted { color: rgba(243,239,228,0.7); }

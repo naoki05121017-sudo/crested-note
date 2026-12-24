@@ -9,7 +9,8 @@ import {
 } from "@/app/components/home-dashboard";
 import { cadenceIdFromDays, checkReminder } from "@/lib/care/check-cadence";
 import { crestCheckItemFromReminder, sortCrestCheckItems } from "@/lib/care/crest-check-list";
-import { fetchCompareCohort, fetchJapanCrestStats } from "@/lib/db/stats-rpc";
+import { fetchCompareCohortWide } from "@/lib/db/compare-cohort";
+import { fetchJapanStatsDirect } from "@/lib/db/japan-stats-direct";
 import { HOME_ANIMAL_PREVIEW, HOME_CHECK_PREVIEW, HOME_PHOTO_PREVIEW } from "@/lib/db/animal-search";
 import { requireAppUser } from "@/lib/auth/session";
 import {
@@ -207,13 +208,13 @@ async function HomeJapanSection({
   japanPromise,
   compareSource,
 }: {
-  japanPromise: ReturnType<typeof fetchJapanCrestStats>;
+  japanPromise: ReturnType<typeof fetchJapanStatsDirect>;
   compareSource: HomeCompareSource;
 }) {
   const [japan, cohort] = await Promise.all([
     japanPromise,
     compareSource
-      ? fetchCompareCohort({
+      ? fetchCompareCohortWide({
           excludeAnimalId: compareSource.animal.id,
           sex: compareSource.animal.sex,
           morphKey: visualMorphKey(compareSource.animal),
@@ -273,7 +274,7 @@ async function HomeBreedingSection({
 
 export default async function Home() {
   const user = await requireAppUser();
-  const japanPromise = fetchJapanCrestStats();
+  const japanPromise = fetchJapanStatsDirect();
   const countsPromise = dashboardCounts(user.id);
   const hero = await loadHomeHero(user.id);
   return (
