@@ -126,7 +126,7 @@ export function MobileAppNav() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="nc-panel absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-b-none p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-ink"
+            className="nc-panel nc-more-sheet absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-b-none p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-ink"
           >
             <p id={titleId} className="text-lg font-semibold tracking-tight">
               もっと
