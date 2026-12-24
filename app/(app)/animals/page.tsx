@@ -81,6 +81,7 @@ export default async function AnimalsPage({
   }
   const fedById: Record<string, string | undefined> = {};
   for (const row of feedingRows) fedById[row.animalId] = row.fedOn;
+  animals.sort((a, b) => (fedById[a.id] ?? "").localeCompare(fedById[b.id] ?? ""));
   const pageCount = Math.max(1, Math.ceil(listed.total / listed.pageSize));
   const query = new URLSearchParams();
   if (q) query.set("q", q);
