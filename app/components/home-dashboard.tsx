@@ -256,7 +256,7 @@ export function HomeDashboard({
         <>{animals[0]?.photoUrl ? (
           <Link href={`/animals/${animals[0].id}`} className="relative -mx-4 block overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <AnimalPhoto src={animals[0].photoUrl} alt="" loading="eager" className="aspect-[3/1] w-full object-cover" />
+            <AnimalPhoto src={animals[0].photoUrl} alt="" loading="eager" className="aspect-[3/1] w-full object-cover object-[50%_30%]" />
             <span className="absolute bottom-3 left-4 text-sm font-bold tracking-[0.18em] text-white drop-shadow">{animals[0].name}</span>
           </Link>
         ) : null}
