@@ -74,7 +74,7 @@ export function MutationForm({
           }
         }}
       >
-        <fieldset disabled={leaving} className="min-w-0 border-0 p-0">
+        <fieldset disabled={leaving} className="m-0 w-full min-w-0 border-0 p-0">
           {children}
         </fieldset>
         {error ? (

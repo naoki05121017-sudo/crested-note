@@ -106,8 +106,8 @@ export default async function AnimalsPage({
       <AnimalsFilter q={q} sex={sex} status={status} />
 
       {listed.total > 0 ? (
-        <MutationForm action={addFeedingForAll} className="nc-panel flex flex-col gap-3 px-4 py-4 text-ink">
-          <p className="text-sm font-semibold">今日の給餌を全員に記録</p>
+        <MutationForm action={addFeedingForAll} className="flex min-w-0 flex-col gap-2 text-ink">
+          <p className="text-sm font-semibold">全員に給餌</p>
           <div className="flex flex-wrap gap-2">
             {settings.feedingFoods.map((food, i) => (
               <label key={food} className="cursor-pointer">
@@ -121,7 +121,6 @@ export default async function AnimalsPage({
           <PendingSubmitButton pendingLabel="記録しています…" className="nc-btn w-full sm:w-fit">
             全員に記録する
           </PendingSubmitButton>
-          <p className="text-xs text-muted">今日すでに記録した子は除きます。</p>
         </MutationForm>
       ) : null}
 
