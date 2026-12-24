@@ -1239,3 +1239,4 @@ html.theme-light .text-muted, html[data-theme="light"] .text-muted { color: #5f6
 .nc-today a:active, .nc-btn-ghost:active { background: linear-gradient(135deg,#d8b274,#c9a25d) !important; color: #181818 !important; }
 html.theme-light li a, html[data-theme="light"] li a { background: transparent !important; }
 html.theme-light ul li, html.theme-light ul li a, html[data-theme="light"] ul li, html[data-theme="light"] ul li a { background: transparent !important; }
+.nc-panel ul li a { background: transparent !important; }

@@ -45,12 +45,12 @@ export function HomeCheckList({
     <ul className="divide-y divide-line">
       {items.map((item) => (
         <li key={item.id} className="py-3">
-          <Link href={`/animals/${item.id}#weight`} className="block rounded-[0.9rem] py-1 active:bg-black/4">
+          <Link href={`/animals/${item.id}#weight`} className="block py-1">
             <div className="flex items-start justify-between gap-3">
               <p className="font-semibold">{item.name}</p>
               <p
-                className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold tabular-nums ${
-                  item.due ? "bg-[#d97a3f] text-white" : "bg-[#e3ecdf] text-[#3f6b52]"
+                className={`shrink-0 text-sm font-bold tabular-nums ${
+                  item.due ? "text-[#c96c33]" : "text-muted"
                 }`}
               >
                 {crestCheckStatusLabel(item)}
