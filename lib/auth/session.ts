@@ -44,10 +44,9 @@ export const getOwnStoredDisplayName = cache(async function getOwnStoredDisplayN
 });
 
 export async function requireAppUser(): Promise<SessionUser> {
-  const user = await requireSessionUser();
-  const nickname = await getOwnStoredDisplayName(user.id);
-  if (!nickname) redirect("/nickname");
-  return user;
+  // Nickname gate lives in the app layout; re-checking here added a DB
+  // round-trip to every save.
+  return requireSessionUser();
 }
 
 export async function ensureProfile(user: SessionUser, displayName = "") {

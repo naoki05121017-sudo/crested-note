@@ -1,11 +1,10 @@
 "use server";
 
-import { actionError, actionOk, revalidateApp } from "@/app/components/action-result";
+import { actionError, actionNotice, actionOk, revalidateApp } from "@/app/components/action-result";
 import { requireAppUser } from "@/lib/auth/session";
 import { nicknameError } from "@/lib/community/album-comments";
 import { parseFeedbackCategory, textField } from "@/lib/db/form";
 import { insertOwnedFeedback, updateOwnedSettings } from "@/lib/db/owned-tables";
-import { listPublicShareSlugsForUser, settingsRevalidatePaths } from "@/lib/db/public-gallery";
 import { newId } from "@/lib/db/store";
 
 export async function saveSettings(formData: FormData) {
@@ -13,11 +12,9 @@ export async function saveSettings(formData: FormData) {
   const invalid = nicknameError(displayName);
   if (invalid) return actionError(invalid);
 
-  let publicPaths: string[] = [];
   try {
     const user = await requireAppUser();
-    const [, slugs] = await Promise.all([
-      updateOwnedSettings(user.id, {
+    await updateOwnedSettings(user.id, {
       displayName,
       collectionName: textField(formData, "collectionName") || "クレスノート",
       prefecture: textField(formData, "prefecture"),
@@ -27,15 +24,12 @@ export async function saveSettings(formData: FormData) {
           .map((v) => v.trim())
           .filter(Boolean)
           .slice(0, 20),
-      }),
-      listPublicShareSlugsForUser(user.id),
-    ]);
-    publicPaths = settingsRevalidatePaths(slugs);
+    });
   } catch (error) {
     return actionError(error, "保存できませんでした。");
   }
-  revalidateApp(...publicPaths);
-  return actionOk("/settings");
+  revalidateApp("/settings");
+  return actionNotice("保存しました");
 }
 
 export async function submitFeedback(formData: FormData) {
