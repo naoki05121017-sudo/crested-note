@@ -397,10 +397,15 @@ export async function addFeedingForAll(formData: FormData) {
   const fedOn = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
   try {
     const user = await requireAppUser();
-    const selected = formData.getAll("animal").map(String);
-    const count = await insertFeedingForAllOwned(user.id, textField(formData, "food"), fedOn, selected.length ? selected : undefined);
+    let count = 0;
+    for (const [key, value] of formData.entries()) {
+      if (!key.startsWith("food_")) continue;
+      const food = String(value).trim();
+      if (!food) continue;
+      count += await insertFeedingForAllOwned(user.id, food, fedOn, [key.slice(5)]);
+    }
     revalidateApp("/", "/animals");
-    return actionNotice(count ? `${count}匹に記録しました` : "今日は全員記録済みです");
+    return actionNotice(count ? `${count}匹に記録しました` : "選ばれていません");
   } catch (error) {
     return actionError(error, "記録できませんでした。");
   }

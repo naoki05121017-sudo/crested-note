@@ -107,34 +107,31 @@ export default async function AnimalsPage({
       <AnimalsFilter q={q} sex={sex} status={status} />
 
       {listed.total > 0 ? (
-        <MutationForm action={addFeedingForAll} className="flex min-w-0 flex-col gap-2 text-ink">
-          <p className="text-sm font-semibold">給餌を一括記録（選んだ子だけ）</p>
-          <div className="flex flex-wrap gap-2">
-            {settings.feedingFoods.map((food, i) => (
-              <label key={food} className="cursor-pointer">
-                <input type="radio" name="food" value={food} defaultChecked={i === 0} className="peer sr-only" />
-                <span className="block rounded-full border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink shadow-sm transition peer-checked:border-ink peer-checked:bg-ink peer-checked:font-semibold peer-checked:text-white">
-                  {food}
-                </span>
-              </label>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-2">
+        <details className="nc-panel px-4 py-3">
+          <summary className="cursor-pointer text-sm font-bold">給餌を一括記録</summary>
+          <MutationForm action={addFeedingForAll} className="mt-3 flex flex-col gap-2 text-ink">
             {animals.filter((a) => a.status !== "sold" && a.status !== "deceased").map((a) => (
-              <label key={a.id} className="cursor-pointer">
-                <input type="checkbox" name="animal" value={a.id} defaultChecked className="peer sr-only" />
-                <span className="block rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium shadow-sm peer-checked:bg-[#2f5d45] peer-checked:text-white">{a.name}</span>
-              </label>
+              <div key={a.id} className="flex items-center justify-between gap-3 text-sm font-semibold">
+                <span className="min-w-0 truncate">{a.name}</span>
+                <span className="flex shrink-0 gap-1">
+                  {settings.feedingFoods.map((food) => (
+                    <label key={food} className="cursor-pointer">
+                      <input type="radio" name={`food_${a.id}`} value={food} className="peer sr-only" />
+                      <span className="block rounded-full border border-line bg-white px-2.5 py-1.5 text-xs font-medium shadow-sm peer-checked:bg-[#2f5d45] peer-checked:text-white">{food}</span>
+                    </label>
+                  ))}
+                </span>
+              </div>
             ))}
-          </div>
-          <PendingSubmitButton pendingLabel="記録しています…" className="nc-btn w-full sm:w-fit">
-            選んだ子に記録する
-          </PendingSubmitButton>
-        </MutationForm>
+            <PendingSubmitButton pendingLabel="記録しています…" className="nc-btn w-full">
+              選んだ子だけ記録
+            </PendingSubmitButton>
+          </MutationForm>
+          <MutationForm action={deleteTodayFeedings} className="mt-2">
+            <button type="submit" className="nc-btn-ghost min-h-10 w-full px-4 text-sm">今日の給餌記録を全部消す</button>
+          </MutationForm>
+        </details>
       ) : null}
-      <MutationForm action={deleteTodayFeedings}>
-        <button type="submit" className="nc-btn-ghost min-h-10 px-4 text-sm">今日の給餌記録を全部消す</button>
-      </MutationForm>
 
       {animals.length === 0 ? (
         <section className="nc-panel px-5 py-10 text-center text-ink sm:p-12">

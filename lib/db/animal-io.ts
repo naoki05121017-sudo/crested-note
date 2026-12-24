@@ -903,7 +903,7 @@ export async function deleteFeedingsOnDate(userId: string, fedOn: string): Promi
   if (!ids.length) return 0;
   const { data, error } = await retryOnJwtIssuedAtFuture(() =>
     client.from("feeding_logs").delete().in("animal_id", ids)
-      .gte("fed_at", `${fedOn}T00:00:00+09:00`).lt("fed_at", `${fedOn}T23:59:59+09:00`).select("id"),
+      .gte("fed_at", `${fedOn}T00:00:00+09:00`).lt("fed_at", new Date(new Date(`${fedOn}T00:00:00+09:00`).getTime() + 86400000).toISOString()).select("id"),
   );
   if (error) throw new Error(`給餌記録を削除できません: ${error.message}`);
   return data?.length ?? 0;
