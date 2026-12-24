@@ -53,7 +53,7 @@ export function HomeJapanBlock({
 }) {
   const japanMeanCopy = averageCollectionCopy(japanWeightSample);
   return (
-    <section className="mt-8 min-w-0">
+    <section className="nc-panel mt-3 min-w-0 px-4 py-4">
       <HomeSectionTitle kicker="JAPAN" title="自分と全国" tone="blush" href="/compare" action="比較" />
       {compare ? (
         <div className="min-w-0">
@@ -114,7 +114,7 @@ export function HomeBreedingBlock({
     upcomingHatches.length > 0;
   if (!showBreeding) return null;
   return (
-    <section className="mt-9 min-w-0">
+    <section className="nc-panel mt-3 min-w-0 px-4 py-4">
       <HomeSectionTitle kicker="BREED" title="進行中のブリード" tone="lilac" href="/breedings" />
       <div className="grid grid-cols-3 gap-3 text-sm">
         <Link href="/breedings" className="min-w-0">
@@ -189,7 +189,7 @@ export function HomeCareAlbumBlocks({
   return (
     <>
       {careItems.length > 0 ? (
-        <section className="mt-8 min-w-0">
+        <section className="nc-panel mt-3 min-w-0 px-4 py-4">
           <HomeSectionTitle
             kicker="CARE"
             title="今日のケア"
@@ -203,7 +203,7 @@ export function HomeCareAlbumBlocks({
         <div className="mt-8">{careLine}</div>
       ) : null}
 
-      <section className="mt-9 min-w-0">
+      <section className="nc-panel mt-3 min-w-0 px-4 py-4">
         <HomeSectionTitle kicker="ALBUM" title="アルバム" tone="mist" href="/album" />
         {photoAnimals.length === 0 ? (
           <p className="text-sm leading-6 text-white/40">写真を登録すると、ここに並びます。</p>
@@ -267,8 +267,8 @@ export function HomeDashboard({
         <HomeAnimalPreview animals={animals} latestWeights={latestWeights} />
       )}
 
-      <div className="mt-1 border-t border-white/10 pt-5">
-      <section className="min-w-0">
+      <div className="mt-3 flex flex-col gap-3">
+      <section className="nc-panel min-w-0 px-4 py-4">
         <HomeSectionTitle kicker="WEIGHT" title="最新の体重" tone="mint" />
         {latestLogs.length === 0 ? (
           <p className="text-sm leading-6 text-white/40">
@@ -308,7 +308,7 @@ export function HomeDashboard({
         )}
       </section>
 
-      <section className="mt-4 min-w-0">
+      <section className="nc-panel min-w-0 px-4 py-4">
         <HomeSectionTitle kicker="GROWTH" title="成長" tone="lilac" compact />
         {growthAnimal ? (
           <Link
