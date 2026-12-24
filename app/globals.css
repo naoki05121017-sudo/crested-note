@@ -1229,3 +1229,7 @@ html[data-theme="light"] input, html[data-theme="light"] select, html[data-theme
 html.theme-light label, html[data-theme="light"] label { color: #22241f; }
 html.theme-light [class*="bg-[#1"], html.theme-light [class*="bg-black"],
 html[data-theme="light"] [class*="bg-[#1"], html[data-theme="light"] [class*="bg-black"] { background: #efece6 !important; color: #22241f !important; }
+input.peer:checked + span { background: linear-gradient(135deg,#d8b274,#c9a25d) !important; color: #181818 !important; border-color: #c9a25d !important; }
+details { background: transparent !important; }
+html.theme-light details, html[data-theme="light"] details { background: #fff !important; color: #22241f !important; }
+html.theme-light summary, html[data-theme="light"] summary { color: #22241f !important; }
