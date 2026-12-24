@@ -1172,3 +1172,22 @@ html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { background: lin
 .nc-today { background: linear-gradient(150deg, #efe9dc 0%, #e2d9c6 55%, #d8cdb4 100%) !important; }
 .nc-today .nc-btn-ghost { background: rgba(255,255,255,0.65); border-color: transparent; }
 .nc-btn { background: linear-gradient(135deg, #2b2b2b, #181818) !important; }
+
+/* Dark x forest x gold */
+body { background: #121412 !important; color: #efece6 !important; }
+.nc-panel { background: linear-gradient(160deg, #1f2420, #1b1f1c) !important; border: 1px solid #2c332e !important; color: #efece6; box-shadow: none; }
+.nc-today { background: linear-gradient(150deg, #232a25, #1b1f1c) !important; }
+.nc-today h1, .nc-section-title h2, h1 { color: #efece6 !important; }
+.text-muted, .nc-today .text-muted { color: #959e97 !important; }
+.nc-btn { background: linear-gradient(135deg, #d8b274, #c9a25d) !important; color: #181818 !important; }
+.nc-btn-ghost, .nc-today .nc-btn-ghost { background: #1b1f1c; color: #efece6; border-color: #2c332e; }
+.nc-tab-bar { background: #121412 !important; border-color: #2c332e; }
+.nc-tab-bar a[class*="text-white"], .nc-tab-bar button[class*="text-white"] { color: #959e97 !important; }
+.nc-tab-active { color: #c9a25d !important; }
+.nc-more-sheet { background: #1b1f1c !important; color: #efece6 !important; }
+.nc-more-sheet a { color: #efece6; }
+.nc-num-mint, .nc-tone-mint { color: #7fb894; }
+.nc-section-kicker { color: #c9a25d !important; }
+main { animation: ncRise 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+@keyframes ncRise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+img { transition: transform 0.45s ease; }
