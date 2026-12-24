@@ -1087,3 +1087,11 @@ html.theme-light .bg-ink .text-white, html[data-theme="light"] .bg-ink .text-whi
 
 html.theme-light .nc-section-title h2, html[data-theme="light"] .nc-section-title h2 { color: #1c241e; }
 .nc-section-title h2 { font-size: 1.6rem; font-weight: 800; }
+
+/* Final natural pass */
+body { font-size: 17px; }
+.nc-panel, .nc-lift { border-color: rgba(63, 107, 82, 0.16); box-shadow: 0 1px 0 rgba(63,107,82,0.08), 0 8px 24px rgba(28,36,30,0.07); }
+html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { background: #fffdf7; }
+.nc-section-kicker { font-weight: 700; letter-spacing: 0.14em; }
+.nc-tab-bar { background: #16211a; }
+html.theme-light .nc-tab-bar, html[data-theme="light"] .nc-tab-bar { background: #f3efe4; }
