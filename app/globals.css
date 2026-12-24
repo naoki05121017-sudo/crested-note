@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #141218;
+  --background: #141a15;
   --foreground: #f4eee8;
   --surface: #f7f3f6;
   --muted: #7a736c;
   --line: rgba(255, 255, 255, 0.12);
   --ink: #17141c;
   --accent: #d9efe6;
-  --accent-strong: #7eb8a4;
+  --accent-strong: #d97a3f;
   --blush: #f6dfd8;
   --mist: #e3eaf7;
   --sand: #f3eadc;
@@ -17,8 +17,8 @@
   --lilac: #ece6fb;
   --panel: #f7f3f6;
   --panel-edge: rgba(246, 223, 216, 0.55);
-  --radius-panel: 1.25rem;
-  --radius-control: 0.9rem;
+  --radius-panel: 0.75rem;
+  --radius-control: 0.5rem;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -753,7 +753,7 @@ body {
 
 html.theme-light,
 html[data-theme="light"] {
-  --background: #f4eee8;
+  --background: #f3efe4;
   --foreground: #17141c;
   --surface: #fff;
   --line: rgba(23, 20, 28, 0.12);
@@ -767,7 +767,7 @@ html.theme-light,
 html[data-theme="light"],
 html.theme-light body,
 html[data-theme="light"] body {
-  background: #f4eee8;
+  background: #f3efe4;
   color: #17141c;
 }
 
@@ -788,7 +788,7 @@ html.theme-light .bg-\[\#17141c\],
 html[data-theme="light"] .bg-\[\#17141c\],
 html.theme-light .bg-\[\#141218\],
 html[data-theme="light"] .bg-\[\#141218\] {
-  background-color: #f4eee8;
+  background-color: #f3efe4;
 }
 
 html.theme-light .bg-\[\#141218\]\/70,
@@ -910,7 +910,7 @@ html[data-theme="light"] .nc-input-chrome::placeholder {
 
 html.theme-light .nc-tab-bar,
 html[data-theme="light"] .nc-tab-bar {
-  background: #f4eee8;
+  background: #f3efe4;
   color: #17141c;
   border-color: rgba(23, 20, 28, 0.1);
 }
@@ -1052,7 +1052,7 @@ html[data-theme="light"] .nc-login-stage .nc-input::placeholder {
 
 
 /* Buttons and inputs follow the black/white theme instead of fixed pink/white. */
-.nc-btn { background: #f4eee8; color: #17141c; }
+.nc-btn { background: #f3efe4; color: #17141c; }
 .nc-btn:hover { background: #fff; }
 html.theme-light .nc-btn, html[data-theme="light"] .nc-btn { background: #17141c; color: #fff; }
 html.theme-light .nc-btn:hover, html[data-theme="light"] .nc-btn:hover { background: #2a2533; }
@@ -1065,3 +1065,11 @@ html.theme-dark .nc-input::placeholder, html[data-theme="dark"] .nc-input::place
 
 .nc-tab-active { color: #fff; }
 html.theme-light .nc-tab-active, html[data-theme="light"] .nc-tab-active { color: #17141c; }
+
+/* Natural palette: deep green, cream, burnt orange accent. */
+.nc-btn { background: #d97a3f; color: #fff; }
+.nc-btn:hover { background: #c96c33; }
+html.theme-light .nc-btn, html[data-theme="light"] .nc-btn { background: #d97a3f; color: #fff; }
+html.theme-light .nc-btn:hover, html[data-theme="light"] .nc-btn:hover { background: #c96c33; }
+.nc-tab-active { color: #e08a4c; }
+html.theme-light .nc-tab-active, html[data-theme="light"] .nc-tab-active { color: #c96c33; }
