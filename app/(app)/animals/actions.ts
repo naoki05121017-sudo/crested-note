@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { actionError, actionOk, revalidateApp } from "@/app/components/action-result";
+import { actionError, actionNotice, actionOk, revalidateApp } from "@/app/components/action-result";
 import {
   parseAnimalStatus,
   parseGenotype,
@@ -315,7 +315,7 @@ export async function addWeight(animalId: string, formData: FormData) {
   }
 
   revalidateApp("/", `/animals/${animalId}`);
-  return actionOk(`/animals/${animalId}?recorded=1`);
+  return actionNotice("記録しました");
 }
 
 export async function addFeeding(animalId: string, formData: FormData) {
@@ -333,7 +333,7 @@ export async function addFeeding(animalId: string, formData: FormData) {
     return actionError(error, "記録できませんでした。");
   }
   revalidateApp("/", "/animals", `/animals/${animalId}`);
-  return actionOk(`/animals/${animalId}?fed=1#feeding`);
+  return actionNotice("記録しました");
 }
 
 export async function deleteFeeding(animalId: string, feedingId: string) {
@@ -344,7 +344,7 @@ export async function deleteFeeding(animalId: string, feedingId: string) {
     return actionError(error, "削除できませんでした。");
   }
   revalidateApp("/animals", `/animals/${animalId}`);
-  return actionOk(`/animals/${animalId}#feeding`);
+  return actionNotice("削除しました");
 }
 
 export async function updateCheckCadence(id: string, formData: FormData) {
@@ -376,7 +376,7 @@ export async function deleteWeight(animalId: string, weightId: string) {
     return actionError(error, "削除できませんでした。");
   }
   revalidateApp(`/animals/${animalId}`);
-  return actionOk(`/animals/${animalId}`);
+  return actionNotice("削除しました");
 }
 
 export async function setGalleryCover(formData: FormData) {

@@ -48,6 +48,7 @@ export function MutationForm({
                 setNotice(result.notice);
                 running.current = false;
                 setBusy(false);
+                router.refresh();
                 return;
               }
               if (result.redirectTo) {
