@@ -17,6 +17,8 @@ import {
   listGenesForAnimals,
   listLatestWeightsForAnimals,
   listOwnedAnimalsPage,
+  listOwnedAnimalsAll,
+  listLatestFeedingsForAnimals,
 } from "@/lib/db/animal-io";
 import {
   dashboardCounts,
@@ -278,10 +280,18 @@ export default async function Home() {
   const japanPromise = fetchJapanStatsDirect();
   const countsPromise = dashboardCounts(user.id);
   const hero = await loadHomeHero(user.id);
+  const allAnimals = await listOwnedAnimalsAll(user.id);
+  const living = allAnimals.filter((a) => a.status !== "sold" && a.status !== "deceased");
+  const feedings = await listLatestFeedingsForAnimals(living.map((a) => a.id));
+  const fedIds = new Set(feedings.map((f) => f.animalId));
+  const today = new Date().toISOString().slice(0, 10);
+  const fedToday = new Set(feedings.filter((f) => f.fedOn === today).map((f) => f.animalId));
+  const feedingSummary = { total: living.length, fedToday: fedToday.size, never: living.filter((a) => !fedIds.has(a.id)).length };
   return (
     <HomeDashboard
       collectionName="クレスノート"
       animalCount={hero.total}
+      feedingSummary={feedingSummary}
       animals={hero.animals}
       recentWeights={hero.recentWeights}
       latestWeights={hero.latestWeights}

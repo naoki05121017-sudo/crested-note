@@ -211,6 +211,7 @@ export function HomeCareAlbumBlocks({
 export function HomeDashboard({
   collectionName: _collectionName,
   animalCount,
+  feedingSummary,
   animals,
   recentWeights,
   latestWeights,
@@ -220,6 +221,7 @@ export function HomeDashboard({
 }: {
   collectionName: string;
   animalCount: number;
+  feedingSummary?: { total: number; fedToday: number; never: number };
   animals: Animal[];
   recentWeights: { animal: Animal; log: WeightLogRecord }[];
   latestWeights: Record<string, { weightG: number; weighedOn: string } | null>;
@@ -312,18 +314,11 @@ export function HomeDashboard({
       </section>
 
       <section className="nc-panel min-w-0 px-4 py-4">
-        <HomeSectionTitle kicker="GROWTH" title="成長" tone="lilac" compact />
-        {growthAnimal ? (
-          <Link
-            href={`/animals/${growthAnimal.id}`}
-            className="flex min-h-9 items-center justify-between gap-3 py-0 active:opacity-70"
-          >
-            <p className="min-w-0 truncate text-base font-bold text-white/90">{growthAnimal.name}</p>
-            <p className="shrink-0 text-sm text-white/38">グラフを見る →</p>
-          </Link>
-        ) : (
-          <p className="text-sm leading-6 text-white/40">登録したあと、成長グラフが見えます。</p>
-        )}
+        <HomeSectionTitle kicker="FEEDING" title="今日の給餌" tone="lilac" compact />
+        <Link href="/animals" className="block py-0 active:opacity-70">
+          <p className="text-3xl font-extrabold">{feedingSummary ? `${feedingSummary.fedToday} / ${feedingSummary.total}匹` : "-"}</p>
+          <p className="mt-1 text-sm text-muted">{feedingSummary && feedingSummary.never > 0 ? `未記録 ${feedingSummary.never}匹` : "給餌を記録する →"}</p>
+        </Link>
       </section>
       </div>
 
