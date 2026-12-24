@@ -20,13 +20,13 @@ export const metadata = { title: "ログイン" };
 
 export default function LoginPage() {
   return (
-    <div className="nc-hero nc-crest-stage nc-login-stage nc-login-enter flex flex-col">
-      <CrestPhoto />
+    <div className="nc-login-forest flex flex-col">
+      
       <div className="nc-crest-stage-copy">
         <div className="nc-home-title-brand">
           <TitleCrown />
-          <h1 className={`nc-home-title-word ${crestTitle.className}`}>クレスノート</h1>
-          <p className="nc-hero-kicker nc-home-title-by">by N.crest</p>
+          <h1 className="nc-logo-write">クレスノート</h1><div className="nc-logo-line" />
+          <p className="nc-logo-by">by N.crest</p>
         </div>
         <p className="nc-hero-copy mt-7 max-w-[12.75rem] text-[15px] leading-7">
           クレスの飼育・成長・繁殖をひとつに。
