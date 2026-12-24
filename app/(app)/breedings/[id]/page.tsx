@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { addClutch, closeBreeding, updateEgg } from "@/app/(app)/breedings/actions";
+import { addClutch, closeBreeding, deleteBreeding, updateEgg } from "@/app/(app)/breedings/actions";
 import { HatchForm } from "@/app/(app)/breedings/hatch-form";
 import { MutationForm } from "@/app/components/mutation-form";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
@@ -40,6 +40,7 @@ export default async function BreedingDetailPage({
   const prediction = await predictionForBreeding(breeding.id);
   const addClutchAction = addClutch.bind(null, breeding.id);
   const closeAction = closeBreeding.bind(null, breeding.id);
+  const deleteAction = deleteBreeding.bind(null, breeding.id);
 
   return (
     <div className="flex flex-col gap-8">
@@ -64,6 +65,14 @@ export default async function BreedingDetailPage({
                 </PendingSubmitButton>
               </MutationForm>
             ) : null}
+            <details>
+              <summary className="nc-btn-ghost cursor-pointer list-none">ペアを削除</summary>
+              <MutationForm action={deleteAction} className="mt-2">
+                <PendingSubmitButton pendingLabel="削除しています…" className="nc-btn-danger">
+                  本当に削除する
+                </PendingSubmitButton>
+              </MutationForm>
+            </details>
           </>
         }
       />

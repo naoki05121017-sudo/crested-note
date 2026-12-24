@@ -20,6 +20,7 @@ import {
 import { addDays, getAnimal, getBreeding, getSettings } from "@/lib/db/queries";
 import {
   closeOwnedBreeding,
+  deleteOwnedBreeding,
   getEggContext,
   insertOwnedBreeding,
   insertOwnedClutchWithEggs,
@@ -219,4 +220,15 @@ export async function hatchEgg(eggId: string, formData: FormData) {
 
   revalidateApp("/animals", `/animals/${animalId}`, `/breedings/${breedingId}`);
   return actionOk(`/animals/${animalId}?from=${breedingId}`);
+}
+
+export async function deleteBreeding(id: string) {
+  try {
+    const user = await requireAppUser();
+    await deleteOwnedBreeding(user.id, id);
+  } catch (error) {
+    return actionError(error, "削除できませんでした。");
+  }
+  revalidateApp("/breedings");
+  return actionOk("/breedings");
 }

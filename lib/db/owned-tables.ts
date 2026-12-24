@@ -687,3 +687,17 @@ export async function getEggContext(userId: string, eggId: string) {
   if (!breeding) throw new Error("ペアが見つかりません。");
   return { egg, clutch, breeding };
 }
+
+export async function deleteOwnedBreeding(userId: string, id: string): Promise<void> {
+  const client = createAdminClient();
+  const { data: breeding } = await client.from("breedings").select("id").eq("id", id).eq("user_id", userId).maybeSingle();
+  if (!breeding) throw new Error("ペアが見つかりません。");
+  const { data: clutches } = await client.from("clutches").select("id").eq("breeding_id", id);
+  const clutchIds = (clutches ?? []).map((row) => String(row.id));
+  if (clutchIds.length) {
+    await client.from("eggs").delete().in("clutch_id", clutchIds);
+    await client.from("clutches").delete().in("id", clutchIds);
+  }
+  const { error } = await client.from("breedings").delete().eq("id", id).eq("user_id", userId);
+  if (error) throw new Error(`ペアを削除できません: ${error.message}`);
+}

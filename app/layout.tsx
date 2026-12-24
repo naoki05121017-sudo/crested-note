@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     capable: true,
     title: "クレスノート",
     statusBarStyle: "default",
+    startupImage: ["/startup-cream.svg"],
   },
   icons: {
     icon: [
