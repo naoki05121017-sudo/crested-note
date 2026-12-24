@@ -11,7 +11,7 @@ create table if not exists public.feeding_logs (
 );
 
 create index if not exists feeding_logs_animal_fed_idx
-  on public.feeding_logs (animal_id, fed_on desc, created_at desc);
+  on public.feeding_logs (animal_id, fed_at desc, created_at desc);
 
 alter table public.feeding_logs enable row level security;
 

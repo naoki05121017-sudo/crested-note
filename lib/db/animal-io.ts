@@ -670,8 +670,8 @@ function asFeedingLogRecord(row: Record<string, unknown>): FeedingLogRecord {
   return {
     id: String(row.id),
     animalId: String(row.animal_id),
-    fedOn: String(row.fed_on ?? ""),
-    food: String(row.food ?? ""),
+    fedOn: String(row.fed_at ?? "").slice(0, 10),
+    food: String(row.food_name ?? row.food_type ?? ""),
     notes: String(row.notes ?? ""),
   };
 }
@@ -692,9 +692,9 @@ export async function listLatestFeedingsForAnimals(animalIds: string[]) {
   const { data, error } = await retryOnJwtIssuedAtFuture(() =>
     client
       .from("feeding_logs")
-      .select("id, animal_id, fed_on, food, notes")
+      .select("id, animal_id, fed_at, food_type, food_name, notes")
       .in("animal_id", wanted)
-      .order("fed_on", { ascending: false })
+      .order("fed_at", { ascending: false })
       .order("created_at", { ascending: false })
       .limit(Math.max(wanted.length * 4, 40)),
   );
@@ -716,9 +716,9 @@ export async function listFeedingsForAnimal(animalId: string) {
   const { data, error } = await retryOnJwtIssuedAtFuture(() =>
     client
       .from("feeding_logs")
-      .select("id, animal_id, fed_on, food, notes")
+      .select("id, animal_id, fed_at, food_type, food_name, notes")
       .eq("animal_id", animalId)
-      .order("fed_on", { ascending: false })
+      .order("fed_at", { ascending: false })
       .order("created_at", { ascending: false })
       .limit(30),
   );
@@ -735,8 +735,11 @@ export async function insertOwnedFeeding(userId: string, row: FeedingLogRecord) 
     client.from("feeding_logs").insert({
       id: postgresUuid(row.id, "feeding_logs"),
       animal_id: row.animalId,
-      fed_on: row.fedOn,
-      food: row.food,
+      fed_at: `${row.fedOn}T12:00:00+09:00`,
+      food_type: "",
+      food_name: row.food,
+      food_size: "",
+      amount: "",
       notes: row.notes,
     }),
   );
