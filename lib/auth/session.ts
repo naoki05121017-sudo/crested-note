@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { storedDisplayName } from "@/lib/community/album-comments";
@@ -30,9 +31,8 @@ export async function requireSessionUser(): Promise<SessionUser> {
   return user;
 }
 
-export const getOwnStoredDisplayName = cache(async function getOwnStoredDisplayName(
-  userId: string,
-): Promise<string> {
+const readStoredDisplayName = unstable_cache(
+  async (userId: string): Promise<string> => {
   const client = createAdminClient();
   const { data, error } = await client
     .from("profiles")
@@ -40,8 +40,13 @@ export const getOwnStoredDisplayName = cache(async function getOwnStoredDisplayN
     .eq("id", userId)
     .maybeSingle();
   if (error) throw new Error(`プロフィールを読めません: ${error.message}`);
-  return storedDisplayName(String(data?.display_name ?? ""));
-});
+    return storedDisplayName(String(data?.display_name ?? ""));
+  },
+  ["stored-display-name"],
+  { revalidate: 300 },
+);
+
+export const getOwnStoredDisplayName = cache(readStoredDisplayName);
 
 export async function requireAppUser(): Promise<SessionUser> {
   // Nickname gate lives in the app layout; re-checking here added a DB

@@ -29,6 +29,7 @@ import {
   getOwnedAnimal,
   getOwnedAnimalsByIds,
   insertOwnedAnimal,
+  insertFeedingForAllOwned,
   insertOwnedFeeding,
   insertOwnedWeight,
   issueNextAnimalCode,
@@ -389,4 +390,16 @@ export async function setGalleryCover(formData: FormData) {
   }
   revalidateApp("/gallery", "/animals", `/animals/${animalId}`);
   return actionOk();
+}
+
+export async function addFeedingForAll(formData: FormData) {
+  const fedOn = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+  try {
+    const user = await requireAppUser();
+    const count = await insertFeedingForAllOwned(user.id, textField(formData, "food"), fedOn);
+    revalidateApp("/", "/animals");
+    return actionNotice(count ? `${count}匹に記録しました` : "今日は全員記録済みです");
+  } catch (error) {
+    return actionError(error, "記録できませんでした。");
+  }
 }

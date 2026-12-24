@@ -1050,3 +1050,15 @@ html[data-theme="light"] .nc-login-stage .nc-input::placeholder {
   color: rgba(247, 241, 234, 0.38);
 }
 
+
+/* Buttons and inputs follow the black/white theme instead of fixed pink/white. */
+.nc-btn { background: #f4eee8; color: #17141c; }
+.nc-btn:hover { background: #fff; }
+html.theme-light .nc-btn, html[data-theme="light"] .nc-btn { background: #17141c; color: #fff; }
+html.theme-light .nc-btn:hover, html[data-theme="light"] .nc-btn:hover { background: #2a2533; }
+html.theme-dark .nc-input, html[data-theme="dark"] .nc-input {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f4eee8;
+}
+html.theme-dark .nc-input::placeholder, html[data-theme="dark"] .nc-input::placeholder { color: rgba(244, 238, 232, 0.45); }

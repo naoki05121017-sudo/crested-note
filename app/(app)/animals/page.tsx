@@ -7,6 +7,10 @@ import {
   CrestLinkRedeemFallback,
 } from "@/app/(app)/animals/crest-link-redeem";
 import { requireAppUser } from "@/lib/auth/session";
+import { addFeedingForAll } from "@/app/(app)/animals/actions";
+import { MutationForm } from "@/app/components/mutation-form";
+import { PendingSubmitButton } from "@/app/components/pending-submit-button";
+import { getSettings } from "@/lib/db/queries";
 import {
   listGenesForAnimals,
   listLatestFeedingsForAnimals,
@@ -63,10 +67,11 @@ export default async function AnimalsPage({
     page: Number.isFinite(page) ? page : 1,
   });
   const ids = listed.records.map((row) => row.id);
-  const [genes, latestRows, feedingRows] = await Promise.all([
+  const [genes, latestRows, feedingRows, settings] = await Promise.all([
     listGenesForAnimals(ids),
     listLatestWeightsForAnimals(ids),
     listLatestFeedingsForAnimals(ids),
+    getSettings(),
   ]);
   const db = emptyGeneDb(listed.records, genes);
   const animals = listed.records.map((record) => hydrateAnimal(db, record));
@@ -99,6 +104,26 @@ export default async function AnimalsPage({
         </Link>
       </div>
       <AnimalsFilter q={q} sex={sex} status={status} />
+
+      {listed.total > 0 ? (
+        <MutationForm action={addFeedingForAll} className="nc-panel flex flex-col gap-3 px-4 py-4 text-ink">
+          <p className="text-sm font-semibold">今日の給餌を全員に記録</p>
+          <div className="flex flex-wrap gap-2">
+            {settings.feedingFoods.map((food, i) => (
+              <label key={food} className="cursor-pointer">
+                <input type="radio" name="food" value={food} defaultChecked={i === 0} className="peer sr-only" />
+                <span className="block rounded-full border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink shadow-sm transition peer-checked:border-ink peer-checked:bg-ink peer-checked:font-semibold peer-checked:text-white">
+                  {food}
+                </span>
+              </label>
+            ))}
+          </div>
+          <PendingSubmitButton pendingLabel="記録しています…" className="nc-btn w-full sm:w-fit">
+            全員に記録する
+          </PendingSubmitButton>
+          <p className="text-xs text-muted">今日すでに記録した子は除きます。</p>
+        </MutationForm>
+      ) : null}
 
       {animals.length === 0 ? (
         <section className="nc-panel px-5 py-10 text-center text-ink sm:p-12">

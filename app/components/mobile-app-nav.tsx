@@ -93,7 +93,7 @@ export function MobileAppNav() {
     [...morePrimary, ...moreBreed].some((item) => isActivePath(pathname, item.href));
 
   useEffect(() => {
-    for (const tab of tabs) router.prefetch(tab.href);
+    for (const item of [...tabs, ...morePrimary, ...moreBreed]) router.prefetch(item.href);
   }, [router]);
 
   useEffect(() => {

@@ -857,3 +857,38 @@ export async function listOwnedBreedingsForAnimal(
     };
   });
 }
+
+export async function insertFeedingForAllOwned(
+  userId: string,
+  food: string,
+  fedOn: string,
+): Promise<number> {
+  const client = createAdminClient();
+  const { data: animals, error: animalsError } = await retryOnJwtIssuedAtFuture(() =>
+    client.from("animals").select("id, status").eq("user_id", userId),
+  );
+  if (animalsError) throw new Error(`個体を読めません: ${animalsError.message}`);
+  const ids = ((animals ?? []) as { id: string; status?: string }[])
+    .filter((row) => row.status !== "deceased" && row.status !== "sold")
+    .map((row) => row.id);
+  if (!ids.length) return 0;
+  const latest = await listLatestFeedingsForAnimals(ids);
+  const fedToday = new Set(latest.filter((row) => row.fedOn === fedOn).map((row) => row.animalId));
+  const targets = ids.filter((id) => !fedToday.has(id));
+  if (!targets.length) return 0;
+  const { error } = await retryOnJwtIssuedAtFuture(() =>
+    client.from("feeding_logs").insert(
+      targets.map((animalId) => ({
+        animal_id: animalId,
+        fed_at: `${fedOn}T12:00:00+09:00`,
+        food_type: "",
+        food_name: food,
+        food_size: "",
+        amount: "",
+        notes: "",
+      })),
+    ),
+  );
+  if (error) throw new Error(`feeding_logs を保存できません: ${error.message}`);
+  return targets.length;
+}
