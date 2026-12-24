@@ -5,7 +5,7 @@ import { formatDeltaGrams } from "@/lib/care/weight-growth";
 import { ageInMonths, mean, todayIso, weightTone } from "./math";
 
 /** Hide averages until the cohort is large enough to not look like a census. */
-export const MIN_COHORT_FOR_AVERAGE = 5;
+export const MIN_COHORT_FOR_AVERAGE = 3;
 
 export function isJapanDomesticAnimal(animal: {
   prefecture?: string;

@@ -203,18 +203,6 @@ export function HomeCareAlbumBlocks({
         <div className="mt-8">{careLine}</div>
       ) : null}
 
-      <section className="nc-panel mt-3 min-w-0 px-4 py-4">
-        <HomeSectionTitle kicker="ALBUM" title="アルバム" tone="mist" href="/album" />
-        {photoAnimals.length === 0 ? (
-          <p className="text-sm leading-6 text-white/40">写真を登録すると、ここに並びます。</p>
-        ) : (
-          <PhotoAlbumGrid
-            animals={photoAnimals.slice(0, HOME_PHOTO_PREVIEW)}
-            latestWeights={latestWeights}
-            tone="light"
-          />
-        )}
-      </section>
     </>
   );
 }

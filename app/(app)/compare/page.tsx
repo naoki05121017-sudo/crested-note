@@ -3,7 +3,7 @@ import {
   presentComparison,
   visualMorphKey,
 } from "@/lib/stats/compare";
-import { fetchCompareCohort } from "@/lib/db/stats-rpc";
+import { fetchCompareCohortWide } from "@/lib/db/compare-cohort";
 import { listAnimalsForParents, weightsByAnimal } from "@/lib/db/queries";
 import { GrowthChart } from "@/app/components/growth-chart";
 import { Card, EmptyState, PageHeader, Stat } from "@/app/components/ui";
@@ -28,7 +28,7 @@ export default async function ComparePage({
   const byWeights = await weightsByAnimal(animal ? [animal.id] : []);
   const logs = animal ? byWeights.get(animal.id) ?? [] : [];
   const cohort = animal
-    ? await fetchCompareCohort({
+    ? await fetchCompareCohortWide({
         excludeAnimalId: animal.id,
         sex: animal.sex,
         morphKey: visualMorphKey(animal),
@@ -87,11 +87,11 @@ export default async function ComparePage({
 
       {animals.length > 0 ? (
         <p className="text-sm leading-6 text-white/40">
-          公開・非公開を問わない匿名集計です。海外データは含めません。件数が少ないときは平均を出しません。
+          公開・非公開を問わない匿名集計です。海外データは含めません。条件を広げて集計します。
         </p>
       ) : null}
 
-      {animal && comparison ? (
+      {animal && comparison && cohort ? (
         <>
           <div className="grid gap-4 md:grid-cols-3">
             <Stat
@@ -125,9 +125,17 @@ export default async function ComparePage({
             />
           </div>
           <p className="text-sm text-white/55">
-            条件：日本国内 / {comparison.morph} / 月齢 {comparison.ageMonths ?? "不明"}ヶ月前後
-            （近い月齢・同じ性別・同じモルフ）。順位は表示しません。データが少ないときは平均を出しません。
+            条件：{cohort.tierLabel}（{cohort.sampleSize}匹）/ 月齢 {comparison.ageMonths ?? "不明"}ヶ月前後
           </p>
+          {cohort.min !== null && cohort.max !== null && comparison.mineWeight !== null && cohort.max > cohort.min ? (
+            <div className="nc-panel px-4 py-4">
+              <div className="flex justify-between text-xs text-muted"><span>最小 {cohort.min.toFixed(1)}g</span><span>中央 {cohort.median?.toFixed(1)}g</span><span>最大 {cohort.max.toFixed(1)}g</span></div>
+              <div className="relative mt-3 h-3 rounded-full bg-[#e3ecdf]">
+                <div className="absolute top-1/2 h-6 w-1.5 -translate-y-1/2 rounded bg-[#d97a3f]" style={{ left: `${Math.min(98, Math.max(0, ((comparison.mineWeight - cohort.min) / (cohort.max - cohort.min)) * 100))}%` }} />
+              </div>
+              <p className="mt-2 text-sm font-bold">オレンジがあなたの個体（{comparison.mineWeight.toFixed(1)}g）</p>
+            </div>
+          ) : null}
           <Card>
             <GrowthChart
               mine={comparison.mineCurve}
