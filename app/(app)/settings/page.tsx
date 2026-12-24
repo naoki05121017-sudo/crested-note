@@ -96,6 +96,23 @@ export default async function SettingsPage({
         </section>
 
         <section>
+          <SectionLabel>給餌の項目</SectionLabel>
+          <Card>
+            <label className="grid gap-1 text-sm">
+              <span className="font-medium">よく使う餌（1行に1つ）</span>
+              <textarea
+                name="feedingFoods"
+                rows={4}
+                defaultValue={settings.feedingFoods.join("\n")}
+                placeholder={"コオロギ\nレパシー\nクレスミックス"}
+                className="nc-input"
+              />
+              <span className="text-sm text-muted">個体の給餌記録で、押すだけで選べます。</span>
+            </label>
+          </Card>
+        </section>
+
+        <section>
           <SectionLabel>公開</SectionLabel>
           <Card>
             <label className="flex min-h-14 items-center justify-between gap-4">

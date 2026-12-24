@@ -498,6 +498,7 @@ export async function updateOwnedSettings(userId: string, settings: SettingsReco
         collection_name: settings.collectionName || "クレスノート",
         prefecture: settings.prefecture ?? "",
         public_by_default: Boolean(settings.publicByDefault),
+        feeding_foods: settings.feedingFoods ?? [],
       },
       { onConflict: "id" },
     ),

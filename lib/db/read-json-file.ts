@@ -26,6 +26,7 @@ export function readLocalJsonFile(): DatabaseFile {
       collectionName: "クレスノート",
       prefecture: "",
       publicByDefault: false,
+      feedingFoods: ["コオロギ", "レパシー", "クレスミックス"],
     },
     feedback: parsed.feedback ?? [],
     crestLinkSeq: Number(parsed.crestLinkSeq) || 0,

@@ -280,6 +280,7 @@ export async function loadDatabaseFromSupabase(userId: string): Promise<Database
         collection_name?: string;
         prefecture?: string;
         public_by_default?: boolean;
+        feeding_foods?: string[];
       }
     | undefined;
   const settings: SettingsRecord = {
@@ -287,6 +288,7 @@ export async function loadDatabaseFromSupabase(userId: string): Promise<Database
     collectionName: String(profile?.collection_name ?? DEFAULT_SETTINGS.collectionName),
     prefecture: String(profile?.prefecture ?? DEFAULT_SETTINGS.prefecture),
     publicByDefault: Boolean(profile?.public_by_default ?? DEFAULT_SETTINGS.publicByDefault),
+    feedingFoods: Array.isArray(profile?.feeding_foods) && profile.feeding_foods.length ? profile.feeding_foods.map(String) : DEFAULT_SETTINGS.feedingFoods,
   };
 
   return {

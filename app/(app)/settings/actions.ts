@@ -21,6 +21,11 @@ export async function saveSettings(formData: FormData) {
       collectionName: textField(formData, "collectionName") || "クレスノート",
       prefecture: textField(formData, "prefecture"),
       publicByDefault: formData.get("publicByDefault") === "on",
+      feedingFoods: textField(formData, "feedingFoods")
+        .split(/[\n、,]/)
+        .map((v) => v.trim())
+        .filter(Boolean)
+        .slice(0, 20),
     });
     publicPaths = settingsRevalidatePaths(await listPublicShareSlugsForUser(user.id));
   } catch (error) {

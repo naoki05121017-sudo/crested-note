@@ -29,3 +29,5 @@ create index if not exists animal_genes_animal_idx
 
 create index if not exists animals_user_updated_idx
   on public.animals (user_id, updated_at desc);
+
+alter table public.profiles add column if not exists feeding_foods text[] not null default '{コオロギ,レパシー,クレスミックス}';

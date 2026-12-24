@@ -28,6 +28,7 @@ import { formatGrams } from "@/lib/care/weight-growth";
 import { listFeedingsForAnimal, listLatestWeightsForAnimals } from "@/lib/db/animal-io";
 import {
   getAnimal,
+  getSettings,
   listWeights,
 } from "@/lib/db/queries";
 import {
@@ -51,11 +52,12 @@ export default async function AnimalDetailPage({
 }) {
   const { id } = await params;
   const query = await searchParams;
-  const [animal, latestRows, feedings, origin] = await Promise.all([
+  const [animal, latestRows, feedings, origin, settings] = await Promise.all([
     getAnimal(id),
     listLatestWeightsForAnimals([id]),
     listFeedingsForAnimal(id),
     appOriginFromRequest(),
+    getSettings(),
   ]);
   if (!animal) notFound();
 
@@ -163,7 +165,16 @@ export default async function AnimalDetailPage({
         </p>
         <MutationForm action={addFeedingAction} className="grid gap-2 sm:flex sm:flex-wrap">
           <input type="date" name="fedOn" defaultValue={asOf} className="nc-input sm:max-w-40" />
-          <input name="food" placeholder="餌（例：クレスフード）" className="nc-input sm:max-w-52" />
+          <div className="flex flex-wrap gap-2">
+            {settings.feedingFoods.map((food, i) => (
+              <label key={food} className="cursor-pointer">
+                <input type="radio" name="food" value={food} defaultChecked={i === 0} className="peer sr-only" />
+                <span className="block rounded-full border border-white/15 px-4 py-2.5 text-sm peer-checked:border-emerald-300 peer-checked:bg-emerald-300/15 peer-checked:text-emerald-200">
+                  {food}
+                </span>
+              </label>
+            ))}
+          </div>
           <input name="notes" placeholder="メモ（任意）" className="nc-input sm:max-w-52" />
           <PendingSubmitButton pendingLabel="記録しています…" className="nc-btn w-full sm:w-auto">
             給餌を記録

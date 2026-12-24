@@ -577,7 +577,7 @@ export async function getOwnedSettings(userId: string): Promise<SettingsRecord> 
   const { data, error } = await retryOnJwtIssuedAtFuture(() =>
     client
       .from("profiles")
-      .select("display_name, collection_name, prefecture, public_by_default")
+      .select("*")
       .eq("id", userId)
       .maybeSingle(),
   );
@@ -589,6 +589,9 @@ export async function getOwnedSettings(userId: string): Promise<SettingsRecord> 
     collectionName: String(data?.collection_name ?? DEFAULT_SETTINGS.collectionName),
     prefecture: String(data?.prefecture ?? DEFAULT_SETTINGS.prefecture),
     publicByDefault: Boolean(data?.public_by_default ?? DEFAULT_SETTINGS.publicByDefault),
+    feedingFoods: Array.isArray(data?.feeding_foods) && data.feeding_foods.length
+      ? data.feeding_foods.map(String)
+      : DEFAULT_SETTINGS.feedingFoods,
   };
 }
 

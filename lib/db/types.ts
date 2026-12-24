@@ -200,6 +200,7 @@ export type SettingsRecord = {
   collectionName: string;
   prefecture: string;
   publicByDefault: boolean;
+  feedingFoods: string[];
 };
 
 /** Inbox for operator review only. Never render this list to general users. */
@@ -280,4 +281,5 @@ export const DEFAULT_SETTINGS: SettingsRecord = {
   collectionName: "クレスノート",
   prefecture: "",
   publicByDefault: false,
+  feedingFoods: ["コオロギ", "レパシー", "クレスミックス"],
 };

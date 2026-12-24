@@ -50,6 +50,7 @@ function emptyGeneDb(records: AnimalRecord[], genes: DatabaseFile["genes"]): Dat
       collectionName: "",
       prefecture: "",
       publicByDefault: false,
+      feedingFoods: ["コオロギ", "レパシー", "クレスミックス"],
     },
     feedback: [],
     crestLinkSeq: 0,
