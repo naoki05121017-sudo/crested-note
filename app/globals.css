@@ -1202,3 +1202,7 @@ body, .nc-panel, .nc-more-sheet { color: #efece6 !important; }
 main { animation: ncFade 0.4s ease both; }
 @keyframes ncFade { from { opacity: 0; } to { opacity: 1; } }
 a:active, button:active { transform: scale(0.99); }
+html, body, main, .nc-shell { background: #121412 !important; }
+[class*="text-white/"] { color: #a8b2aa !important; }
+.nc-btn-ghost { background: #232a25 !important; color: #efece6 !important; border: 1px solid #2c332e !important; }
+header { background: #121412 !important; }
