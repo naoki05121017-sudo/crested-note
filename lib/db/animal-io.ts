@@ -739,7 +739,7 @@ export async function insertOwnedFeeding(userId: string, row: FeedingLogRecord) 
       id: postgresUuid(row.id, "feeding_logs"),
       animal_id: row.animalId,
       fed_at: `${row.fedOn}T12:00:00+09:00`,
-      food_type: "",
+      food_type: "other",
       food_name: row.food,
       food_size: "",
       amount: "",
@@ -881,7 +881,7 @@ export async function insertFeedingForAllOwned(
       targets.map((animalId) => ({
         animal_id: animalId,
         fed_at: `${fedOn}T12:00:00+09:00`,
-        food_type: "",
+        food_type: "other",
         food_name: food,
         food_size: "",
         amount: "",
