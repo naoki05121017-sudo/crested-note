@@ -1150,3 +1150,19 @@ html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { background: #ff
 .nc-more-sheet { background: #fffaf0 !important; }
 .nc-num-mint, .nc-tone-mint { color: #3f6b4f; }
 .nc-section-kicker { color: #b45f2e !important; }
+
+/* Kith-inspired: warm off-white, charcoal, sage, sand gold */
+html.theme-light body, html[data-theme="light"] body { background: #f7f6f2; color: #181818; font-family: Inter, "Plus Jakarta Sans", -apple-system, sans-serif; }
+html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { background: #fff; border: 1px solid #e2dfd7; box-shadow: none; border-radius: 0.75rem; }
+.nc-today { background: #efece6 !important; border-color: #e2dfd7 !important; }
+.nc-today .nc-btn-ghost { background: #fff; border-color: #e2dfd7; color: #181818; }
+.nc-btn { background: #181818 !important; color: #fff !important; }
+.nc-tab-bar { background: #f7f6f2 !important; border-color: #e2dfd7; }
+.nc-more-sheet { background: #f7f6f2 !important; }
+.nc-num-mint, .nc-tone-mint { color: #4a5d4e; letter-spacing: 0.02em; }
+.nc-section-kicker { color: #b89f7d !important; letter-spacing: 0.18em; }
+.nc-tab-active { color: #4a5d4e !important; }
+img { transition: transform 0.4s ease; }
+a:hover img, a:active img { transform: scale(1.03); }
+main { animation: ncFadeUp 0.35s ease both; }
+@keyframes ncFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
