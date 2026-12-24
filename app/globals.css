@@ -1237,3 +1237,4 @@ html.theme-light h2, html.theme-light h3, html[data-theme="light"] h2, html[data
 html.theme-light p, html.theme-light span, html.theme-light li, html[data-theme="light"] p, html[data-theme="light"] span, html[data-theme="light"] li { color: #22241f; }
 html.theme-light .text-muted, html[data-theme="light"] .text-muted { color: #5f665f !important; }
 .nc-today a:active, .nc-btn-ghost:active { background: linear-gradient(135deg,#d8b274,#c9a25d) !important; color: #181818 !important; }
+html.theme-light li a, html[data-theme="light"] li a { background: transparent !important; }
