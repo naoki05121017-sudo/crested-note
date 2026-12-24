@@ -12,7 +12,7 @@ export function PublicGalleryList({
     return <p className="text-sm leading-6 text-white/40">まだ表示できる個体はありません。</p>;
   }
   return (
-    <ul className="flex min-w-0 flex-col gap-10">
+    <ul className="grid min-w-0 grid-cols-3 gap-2">
       {cards.map((card) => (
         <li key={card.id} className="min-w-0">
           <GalleryAnimalCard card={card} signedIn={signedIn} />

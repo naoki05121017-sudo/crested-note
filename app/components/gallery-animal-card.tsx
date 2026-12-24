@@ -83,7 +83,7 @@ export function GalleryAnimalCard({
     <article className="min-w-0">
       <div className="relative overflow-hidden rounded-[1.25rem] bg-[#efeaf0]">
         <div
-          className="relative h-[min(42dvh,22rem)] min-h-[12rem] bg-[#efeaf0]"
+          className="relative aspect-square bg-[#efeaf0]"
           onPointerUp={onPhotoPointerUp}
         >
           {card.photoUrl ? (
@@ -101,25 +101,25 @@ export function GalleryAnimalCard({
           ) : null}
         </div>
       </div>
-      <div className="px-0.5 pt-4">
+      <div className="px-0.5 pt-1.5">
         {card.href ? (
           <Link href={card.href} className="block min-w-0 active:opacity-90">
-            <p className="truncate text-[1.35rem] font-semibold tracking-tight text-white">
+            <p className="truncate text-sm font-bold text-white">
               {card.name}
             </p>
           </Link>
         ) : (
-          <p className="truncate text-[1.35rem] font-semibold tracking-tight text-white">
+          <p className="truncate text-sm font-bold text-white">
             {card.name}
           </p>
         )}
-        <p className="mt-1.5 truncate text-sm text-white/45">{meta}</p>
+        
         {card.weightG != null ? (
-          <p className="mt-3 text-[1.7rem] font-semibold tabular-nums leading-none nc-tone-mint">
+          <p className="text-sm font-bold tabular-nums nc-tone-mint">
             {card.weightG}g
           </p>
         ) : null}
-        <div className="mt-4 flex items-center gap-5 text-[15px] tabular-nums">
+        <div className="flex items-center gap-2 text-xs tabular-nums">
           <button
             type="button"
             onClick={toggleLike}

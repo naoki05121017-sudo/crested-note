@@ -1,13 +1,13 @@
 import { Card, PageHeader, SectionTitle, Stat } from "@/app/components/ui";
-import { fetchJapanCrestStats } from "@/lib/db/stats-rpc";
+import { fetchJapanStatsDirect } from "@/lib/db/japan-stats-direct";
 import { averageCollectionCopy, JAPAN_STATS_SAMPLE_NOTE } from "@/lib/stats/japan";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "日本のクレス統計" };
 
 export default async function StatsPage() {
-  const stats = await fetchJapanCrestStats();
-  const meanCopy = averageCollectionCopy(stats.weightSample);
+  const stats = await fetchJapanStatsDirect();
+  const meanCopy = stats.meanLatestWeight === null ? averageCollectionCopy(0) : null;
 
   return (
     <div className="flex flex-col gap-8">
@@ -55,7 +55,7 @@ export default async function StatsPage() {
         <SectionTitle>月齢別の平均体重</SectionTitle>
         <ul className="divide-y divide-line text-sm">
           {stats.buckets.map((bucket) => {
-            const copy = averageCollectionCopy(bucket.n);
+            const copy = bucket.average === null ? { title: "まだ記録なし", detail: "n=0" } : null;
             return (
             <li key={bucket.id} className="flex items-center justify-between py-4">
               <span>{bucket.label}</span>

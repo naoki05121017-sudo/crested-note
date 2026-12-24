@@ -19,6 +19,7 @@ const tabs = [
 ] as const;
 
 const morePrimary = [
+  { href: "/gallery", label: "みんなのクレス", hint: "公開されている写真", icon: IconGecko },
   { href: "/compare", label: "全国個体比較", hint: "近い条件の平均体重", icon: IconChart },
   { href: "/stats", label: "日本のクレス統計", hint: "登録数と体重の集計", icon: IconChart },
   { href: "/settings", label: "設定", hint: "ニックネーム・通知", icon: IconGear },
