@@ -1273,3 +1273,9 @@ html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { border-radius: 
 .nc-login-forest .nc-btn{animation:ncFade .8s ease 3s both}
 @keyframes ncFade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.nc-logo-write,.nc-logo-by{clip-path:none;animation:none}.nc-logo-line{transform:none;animation:none}}
+.nc-login-forest{width:100%;box-sizing:border-box}
+.nc-login-forest .nc-crest-stage-copy{width:100%;max-width:420px;background:transparent!important;box-shadow:none!important}
+.nc-logo-write{font-size:44px;white-space:nowrap;animation-duration:3s}
+.nc-logo-line{animation-delay:3s;animation-duration:1.2s}
+.nc-logo-by{animation-delay:4.1s;animation-duration:1.8s}
+.nc-login-forest .nc-btn{animation-delay:5.8s}
