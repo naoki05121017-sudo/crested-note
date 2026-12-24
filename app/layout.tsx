@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "クレスノート",
-    statusBarStyle: "black",
+    statusBarStyle: "default",
   },
   icons: {
     icon: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#17141c",
+  themeColor: "#f4eee8",
   viewportFit: "cover",
 };
 
