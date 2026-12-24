@@ -1257,3 +1257,4 @@ html.theme-light .nc-today::after, html[data-theme="light"] .nc-today::after { c
 html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { border-radius: 20px; }
 /* Material slots: set background-image when assets arrive */
 .nc-today { background-repeat: no-repeat; background-position: right top; background-size: 45% auto; }
+.nc-today::after { content: none !important; }
