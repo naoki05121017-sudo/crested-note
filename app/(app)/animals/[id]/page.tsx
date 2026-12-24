@@ -164,7 +164,7 @@ export default async function AnimalDetailPage({
             : "まだ給餌記録がありません"}
         </p>
         <MutationForm action={addFeedingAction} className="grid gap-2 sm:flex sm:flex-wrap">
-          <input type="date" name="fedOn" defaultValue={asOf} className="nc-input w-full min-w-0 sm:max-w-40" />
+          <input type="date" name="fedOn" defaultValue={asOf} className="nc-input w-full min-w-0 max-w-full appearance-none sm:max-w-40" />
           <div className="flex flex-wrap gap-2">
             {settings.feedingFoods.map((food, i) => (
               <label key={food} className="cursor-pointer">
@@ -206,7 +206,7 @@ export default async function AnimalDetailPage({
             type="date"
             name="weighedOn"
             defaultValue={new Date().toISOString().slice(0, 10)}
-            className="nc-input sm:max-w-40"
+            className="nc-input w-full min-w-0 max-w-full appearance-none sm:max-w-40"
           />
           <input
             name="weightG"
