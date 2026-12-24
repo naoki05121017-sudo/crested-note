@@ -164,18 +164,18 @@ export default async function AnimalDetailPage({
             : "まだ給餌記録がありません"}
         </p>
         <MutationForm action={addFeedingAction} className="grid gap-2 sm:flex sm:flex-wrap">
-          <input type="date" name="fedOn" defaultValue={asOf} className="nc-input sm:max-w-40" />
+          <input type="date" name="fedOn" defaultValue={asOf} className="nc-input w-full min-w-0 sm:max-w-40" />
           <div className="flex flex-wrap gap-2">
             {settings.feedingFoods.map((food, i) => (
               <label key={food} className="cursor-pointer">
                 <input type="radio" name="food" value={food} defaultChecked={i === 0} className="peer sr-only" />
-                <span className="block rounded-full border border-white/15 px-4 py-2.5 text-sm peer-checked:border-emerald-300 peer-checked:bg-emerald-300/15 peer-checked:text-emerald-200">
+                <span className="block rounded-full border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink shadow-sm transition peer-checked:border-ink peer-checked:bg-ink peer-checked:font-semibold peer-checked:text-white">
                   {food}
                 </span>
               </label>
             ))}
           </div>
-          <input name="notes" placeholder="メモ（任意）" className="nc-input sm:max-w-52" />
+          <input name="notes" placeholder="メモ（任意）" className="nc-input w-full min-w-0 sm:max-w-52" />
           <PendingSubmitButton pendingLabel="記録しています…" className="nc-btn w-full sm:w-auto">
             給餌を記録
           </PendingSubmitButton>
