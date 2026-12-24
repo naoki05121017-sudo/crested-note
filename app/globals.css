@@ -1083,5 +1083,7 @@ html.theme-light .text-white, html[data-theme="light"] .text-white { color: #1c2
 html.theme-light [class*="text-white/"], html[data-theme="light"] [class*="text-white/"] { color: rgba(28, 36, 30, 0.55); }
 html.theme-light .nc-btn, html[data-theme="light"] .nc-btn,
 html.theme-light .bg-ink, html[data-theme="light"] .bg-ink,
-html.theme-light .peer-checked\:text-white, html[data-theme="light"] .peer-checked\:text-white { color: #fff; }
 html.theme-light .bg-ink .text-white, html[data-theme="light"] .bg-ink .text-white { color: #fff; }
+
+html.theme-light .nc-section-title h2, html[data-theme="light"] .nc-section-title h2 { color: #1c241e; }
+.nc-section-title h2 { font-size: 1.6rem; font-weight: 800; }
