@@ -49,8 +49,8 @@ export function HomeCheckList({
             <div className="flex items-start justify-between gap-3">
               <p className="font-semibold">{item.name}</p>
               <p
-                className={`shrink-0 text-sm font-semibold tabular-nums ${
-                  item.due ? "text-[#b45309]" : "text-ink/50"
+                className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold tabular-nums ${
+                  item.due ? "bg-[#d97a3f] text-white" : "bg-[#e3ecdf] text-[#3f6b52]"
                 }`}
               >
                 {crestCheckStatusLabel(item)}
@@ -60,7 +60,7 @@ export function HomeCheckList({
               <p className="mt-1 text-sm text-ink/80">{item.headline}</p>
             ) : null}
             <p className="mt-1 text-sm text-muted">{item.body}</p>
-            <p className="mt-2 text-sm font-medium text-ink/70">
+            <p className="mt-2 text-sm font-bold text-[#c96c33]">
               {item.due ? "体重を記録する" : "記録へ進む"}
             </p>
           </Link>

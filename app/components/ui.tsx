@@ -29,7 +29,7 @@ export function PageHeader({
     <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
       <div className="max-w-2xl">
         {kicker ? (
-          <p className="text-[11px] tracking-[0.22em] text-white/40 uppercase">
+          <p className="text-[11px] font-bold tracking-[0.22em] text-[#c96c33] uppercase">
             {kicker}
           </p>
         ) : null}
