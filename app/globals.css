@@ -1279,3 +1279,5 @@ html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { border-radius: 
 .nc-logo-line{animation-delay:3s;animation-duration:1.2s}
 .nc-logo-by{animation-delay:4.1s;animation-duration:1.8s}
 .nc-login-forest .nc-btn{animation-delay:5.8s}
+.nc-login-forest .nc-home-title-brand{background:transparent!important;background-image:none!important}
+.nc-login-forest .nc-hero-copy{max-width:none!important;white-space:nowrap;font-size:14px}
