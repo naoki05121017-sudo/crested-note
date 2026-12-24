@@ -281,5 +281,5 @@ export const DEFAULT_SETTINGS: SettingsRecord = {
   collectionName: "クレスノート",
   prefecture: "",
   publicByDefault: false,
-  feedingFoods: ["コオロギ", "レパシー", "クレスミックス"],
+  feedingFoods: ["コオロギ", "レパシー", "Pangea", "クレスミックス"],
 };
