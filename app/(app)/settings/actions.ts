@@ -16,18 +16,21 @@ export async function saveSettings(formData: FormData) {
   let publicPaths: string[] = [];
   try {
     const user = await requireAppUser();
-    await updateOwnedSettings(user.id, {
+    const [, slugs] = await Promise.all([
+      updateOwnedSettings(user.id, {
       displayName,
       collectionName: textField(formData, "collectionName") || "クレスノート",
       prefecture: textField(formData, "prefecture"),
       publicByDefault: formData.get("publicByDefault") === "on",
-      feedingFoods: textField(formData, "feedingFoods")
-        .split(/[\n、,]/)
-        .map((v) => v.trim())
-        .filter(Boolean)
-        .slice(0, 20),
-    });
-    publicPaths = settingsRevalidatePaths(await listPublicShareSlugsForUser(user.id));
+        feedingFoods: textField(formData, "feedingFoods")
+          .split(/[\n、,]/)
+          .map((v) => v.trim())
+          .filter(Boolean)
+          .slice(0, 20),
+      }),
+      listPublicShareSlugsForUser(user.id),
+    ]);
+    publicPaths = settingsRevalidatePaths(slugs);
   } catch (error) {
     return actionError(error, "保存できませんでした。");
   }

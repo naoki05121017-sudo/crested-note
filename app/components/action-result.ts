@@ -36,7 +36,6 @@ export function actionNotice(notice: string): ActionResult {
 
 export function revalidateApp(...paths: string[]) {
   try {
-    revalidatePath("/", "layout");
     for (const path of paths) {
       if (path.includes("[")) {
         revalidatePath(path, "page");
