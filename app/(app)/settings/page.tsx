@@ -81,7 +81,7 @@ export default async function SettingsPage({
                 />
               </label>
               <label className="grid gap-1 text-sm">
-                <span className="font-medium">コレクション名</span>
+                <span className="font-medium">屋号・ブリード名</span>
                 <input
                   name="collectionName"
                   defaultValue={settings.collectionName}
