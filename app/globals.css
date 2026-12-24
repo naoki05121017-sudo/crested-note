@@ -1120,3 +1120,5 @@ html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { background: #f7
 .nc-more-sheet .text-muted { color: rgba(243,239,228,0.6) !important; }
 .nc-more-sheet a { color: #f3efe4; }
 .nc-more-sheet a:hover { background: rgba(243,239,228,0.08) !important; }
+.nc-tab-bar a[class*="text-white"], .nc-tab-bar button[class*="text-white"] { color: rgba(243,239,228,0.6) !important; }
+.nc-tab-bar .nc-tab-active { color: #e08a4c !important; }
