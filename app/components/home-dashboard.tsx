@@ -262,10 +262,10 @@ export function HomeDashboard({
           <h1 className="mt-1 text-2xl font-extrabold">今日のクレス</h1>
           <p className="mt-1 text-sm text-muted">{animalCount}匹を飼育中</p>
           <div className="mt-4 grid grid-cols-2 gap-2">
-            <Link href="/animals" className="nc-btn min-h-12">全員に給餌</Link>
-            <Link href="/animals" className="nc-btn-ghost min-h-12">体重を記録</Link>
-            <Link href="/gallery" className="nc-btn-ghost min-h-12">みんなのクレス</Link>
-            <Link href="/compare" className="nc-btn-ghost min-h-12">全国比較</Link>
+            <Link href="/animals" className="nc-btn min-h-12">🍽 全員に給餌 ›</Link>
+            <Link href="/animals" className="nc-btn-ghost min-h-12">⚖ 体重を記録 ›</Link>
+            <Link href="/gallery" className="nc-btn-ghost min-h-12">👥 みんなのクレス ›</Link>
+            <Link href="/compare" className="nc-btn-ghost min-h-12">📊 全国比較 ›</Link>
           </div>
         </section></>
       )}
