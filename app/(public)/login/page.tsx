@@ -24,7 +24,7 @@ export default function LoginPage() {
       
       <div className="nc-crest-stage-copy">
         <div className="nc-home-title-brand">
-          <TitleCrown />
+          
           <h1 className="nc-logo-write">クレスノート</h1><div className="nc-logo-line" />
           <p className="nc-logo-by">by N.crest</p>
         </div>
