@@ -97,6 +97,7 @@ async function loadHomeHero(userId: string) {
   const compareAnimal = animals.find((animal) => (byWeights.get(animal.id) ?? []).length > 0);
 
   return {
+    total: preview.total,
     animals,
     previewRecords: preview.records,
     recentWeights,
@@ -280,7 +281,7 @@ export default async function Home() {
   return (
     <HomeDashboard
       collectionName="クレスノート"
-      animalCount={0}
+      animalCount={hero.total}
       animals={hero.animals}
       recentWeights={hero.recentWeights}
       latestWeights={hero.latestWeights}
