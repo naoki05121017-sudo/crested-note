@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { addWeight, updateCheckCadence } from "@/app/(app)/animals/actions";
+import { addFeeding, addWeight, deleteFeeding, updateCheckCadence } from "@/app/(app)/animals/actions";
 import {
   AnimalDetailDeferredFallback,
   AnimalGrowthChart,
@@ -25,7 +25,7 @@ import {
   crestCheckStatusLabel,
 } from "@/lib/care/crest-check-list";
 import { formatGrams } from "@/lib/care/weight-growth";
-import { listLatestWeightsForAnimals } from "@/lib/db/animal-io";
+import { listFeedingsForAnimal, listLatestWeightsForAnimals } from "@/lib/db/animal-io";
 import {
   getAnimal,
   listWeights,
@@ -51,9 +51,10 @@ export default async function AnimalDetailPage({
 }) {
   const { id } = await params;
   const query = await searchParams;
-  const [animal, latestRows, origin] = await Promise.all([
+  const [animal, latestRows, feedings, origin] = await Promise.all([
     getAnimal(id),
     listLatestWeightsForAnimals([id]),
+    listFeedingsForAnimal(id),
     appOriginFromRequest(),
   ]);
   if (!animal) notFound();
@@ -76,6 +77,11 @@ export default async function AnimalDetailPage({
     (locus) => (animal.genotype[locus.id] ?? "wild") !== "wild",
   );
   const addWeightAction = addWeight.bind(null, animal.id);
+  const addFeedingAction = addFeeding.bind(null, animal.id);
+  const lastFeeding = feedings[0];
+  const daysSinceFeeding = lastFeeding
+    ? calendarDaysBetween(lastFeeding.fedOn, todayIso())
+    : null;
   const updateCadence = updateCheckCadence.bind(null, animal.id);
   const asOf = todayIso();
   const reminder = checkReminder({
@@ -101,6 +107,7 @@ export default async function AnimalDetailPage({
               <AnimalPhoto
                 src={animal.photoUrl}
                 alt={animal.name}
+                loading="eager"
                 className="h-full w-full object-cover"
               />
             ) : (
@@ -146,6 +153,40 @@ export default async function AnimalDetailPage({
       <Suspense fallback={<AnimalDetailDeferredFallback />}>
         <AnimalGrowthChart animal={animal} weightsPromise={weightsPromise} />
       </Suspense>
+
+      <section id="feeding" className="min-w-0 scroll-mt-24">
+        <HomeSectionTitle kicker="FEEDING" title="給餌記録" tone="mint" />
+        <p className="mb-3 text-sm text-white/50">
+          {lastFeeding
+            ? `最後の給餌 ${lastFeeding.fedOn}${daysSinceFeeding === 0 ? "（今日）" : daysSinceFeeding === 1 ? "（昨日）" : daysSinceFeeding != null ? `（${daysSinceFeeding}日前）` : ""}${lastFeeding.food ? ` · ${lastFeeding.food}` : ""}`
+            : "まだ給餌記録がありません"}
+        </p>
+        <MutationForm action={addFeedingAction} className="grid gap-2 sm:flex sm:flex-wrap">
+          <input type="date" name="fedOn" defaultValue={asOf} className="nc-input sm:max-w-40" />
+          <input name="food" placeholder="餌（例：クレスフード）" className="nc-input sm:max-w-52" />
+          <input name="notes" placeholder="メモ（任意）" className="nc-input sm:max-w-52" />
+          <PendingSubmitButton pendingLabel="記録しています…" className="nc-btn w-full sm:w-auto">
+            給餌を記録
+          </PendingSubmitButton>
+        </MutationForm>
+        {feedings.length ? (
+          <ul className="mt-4 divide-y divide-white/8">
+            {feedings.map((row) => (
+              <li key={row.id} className="flex items-center gap-3 py-2.5 text-sm">
+                <span className="tabular-nums text-white/70">{row.fedOn}</span>
+                <span className="min-w-0 flex-1 truncate text-white/50">
+                  {[row.food, row.notes].filter(Boolean).join(" · ") || "給餌"}
+                </span>
+                <MutationForm action={deleteFeeding.bind(null, animal.id, row.id)}>
+                  <PendingSubmitButton pendingLabel="…" className="text-xs text-white/35">
+                    削除
+                  </PendingSubmitButton>
+                </MutationForm>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
 
       <section id="weight" className="min-w-0 scroll-mt-24">
         <HomeSectionTitle kicker="WEIGHT" title="体重記録" tone="mint" />

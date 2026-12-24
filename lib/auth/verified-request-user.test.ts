@@ -46,12 +46,12 @@ describe("verified request user headers", () => {
   });
 });
 
-describe("proxy and session still verify with getUser", () => {
-  it("keeps getUser in proxy for refresh and reads the verified header in getSessionUser", () => {
+describe("proxy and session still verify the session", () => {
+  it("keeps getClaims in proxy for refresh and reads the verified header in getSessionUser", () => {
     const proxy = readFileSync("proxy.ts", "utf8");
     const session = readFileSync("lib/auth/session.ts", "utf8");
     const layout = readFileSync("app/(app)/layout.tsx", "utf8");
-    expect(proxy).toContain("supabase.auth.getUser()");
+    expect(proxy).toContain("supabase.auth.getClaims()");
     expect(proxy).toContain("markVerifiedUserHeaders");
     expect(proxy).toContain("stripVerifiedUserHeaders");
     expect(proxy).toContain('pathname.startsWith("/api/animal-photos/")');

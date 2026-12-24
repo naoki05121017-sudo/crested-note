@@ -9,6 +9,7 @@ import {
 import { requireAppUser } from "@/lib/auth/session";
 import {
   listGenesForAnimals,
+  listLatestFeedingsForAnimals,
   listLatestWeightsForAnimals,
   listOwnedAnimalsPage,
 } from "@/lib/db/animal-io";
@@ -61,9 +62,10 @@ export default async function AnimalsPage({
     page: Number.isFinite(page) ? page : 1,
   });
   const ids = listed.records.map((row) => row.id);
-  const [genes, latestRows] = await Promise.all([
+  const [genes, latestRows, feedingRows] = await Promise.all([
     listGenesForAnimals(ids),
     listLatestWeightsForAnimals(ids),
+    listLatestFeedingsForAnimals(ids),
   ]);
   const db = emptyGeneDb(listed.records, genes);
   const animals = listed.records.map((record) => hydrateAnimal(db, record));
@@ -71,6 +73,8 @@ export default async function AnimalsPage({
   for (const row of latestRows) {
     latestById[row.animalId] = { weightG: row.weightG };
   }
+  const fedById: Record<string, string | undefined> = {};
+  for (const row of feedingRows) fedById[row.animalId] = row.fedOn;
   const pageCount = Math.max(1, Math.ceil(listed.total / listed.pageSize));
   const query = new URLSearchParams();
   if (q) query.set("q", q);
@@ -106,7 +110,7 @@ export default async function AnimalsPage({
           </Link>
         </section>
       ) : (
-        <AnimalsCollection animals={animals} latestById={latestById} />
+        <AnimalsCollection animals={animals} latestById={latestById} fedById={fedById} />
       )}
 
       {listed.total > listed.pageSize ? (

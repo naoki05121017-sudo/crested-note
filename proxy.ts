@@ -65,9 +65,11 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const claims = claimsData?.claims;
+  const user = claims?.sub
+    ? { id: String(claims.sub), email: typeof claims.email === "string" ? claims.email : null }
+    : null;
   if (!user && !isPublicAppPath(pathname)) {
     const login = request.nextUrl.clone();
     login.pathname = "/login";

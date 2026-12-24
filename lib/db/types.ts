@@ -130,6 +130,14 @@ export type WeightLogRecord = {
   notes: string;
 };
 
+export type FeedingLogRecord = {
+  id: string;
+  animalId: string;
+  fedOn: string;
+  food: string;
+  notes: string;
+};
+
 export type BreedingRecord = {
   id: string;
   maleId: string;

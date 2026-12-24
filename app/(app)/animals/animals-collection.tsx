@@ -12,6 +12,17 @@ import {
 } from "@/lib/ui/home-animal-view";
 import type { Animal } from "@/lib/db/types";
 
+function fedLabel(fedOn?: string) {
+  if (!fedOn) return "給餌未記録";
+  const days = Math.floor(
+    (Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(fedOn)) / 86400000,
+  );
+  if (!Number.isFinite(days) || days < 0) return `給餌 ${fedOn}`;
+  if (days === 0) return "給餌 今日";
+  if (days === 1) return "給餌 昨日";
+  return `給餌 ${days}日前`;
+}
+
 function morphText(animal: Animal) {
   return animal.morphLabel.trim() || formatGenotypeLabel(animal.genotype) || "モルフ未設定";
 }
@@ -19,9 +30,11 @@ function morphText(animal: Animal) {
 function AnimalListRow({
   animal,
   latest,
+  fedOn,
 }: {
   animal: Animal;
   latest: { weightG: number } | undefined;
+  fedOn?: string;
 }) {
   return (
     <Link
@@ -47,6 +60,7 @@ function AnimalListRow({
         ) : (
           <p className="text-xs text-white/35">体重未記録</p>
         )}
+        <p className="mt-1 text-xs text-white/40">{fedLabel(fedOn)}</p>
       </div>
     </Link>
   );
@@ -55,9 +69,11 @@ function AnimalListRow({
 function AnimalCard({
   animal,
   latest,
+  fedOn,
 }: {
   animal: Animal;
   latest: { weightG: number } | undefined;
+  fedOn?: string;
 }) {
   return (
     <Link href={`/animals/${animal.id}`} className="nc-panel block overflow-hidden text-ink active:scale-[0.99]">
@@ -78,6 +94,7 @@ function AnimalCard({
         ) : (
           <p className="mt-3 text-sm text-muted">体重未記録</p>
         )}
+        <p className="mt-1 text-sm text-ink/55">{fedLabel(fedOn)}</p>
       </div>
     </Link>
   );
@@ -86,9 +103,11 @@ function AnimalCard({
 export function AnimalsCollection({
   animals,
   latestById,
+  fedById,
 }: {
   animals: Animal[];
   latestById: Record<string, { weightG: number } | undefined>;
+  fedById: Record<string, string | undefined>;
 }) {
   const [view, setView] = useState<HomeAnimalView>("list");
 
@@ -143,7 +162,7 @@ export function AnimalsCollection({
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {animals.map((animal) => (
             <li key={animal.id}>
-              <AnimalCard animal={animal} latest={latestById[animal.id]} />
+              <AnimalCard animal={animal} latest={latestById[animal.id]} fedOn={fedById[animal.id]} />
             </li>
           ))}
         </ul>
@@ -151,7 +170,7 @@ export function AnimalsCollection({
         <ul className="divide-y divide-white/8">
           {animals.map((animal) => (
             <li key={animal.id}>
-              <AnimalListRow animal={animal} latest={latestById[animal.id]} />
+              <AnimalListRow animal={animal} latest={latestById[animal.id]} fedOn={fedById[animal.id]} />
             </li>
           ))}
         </ul>

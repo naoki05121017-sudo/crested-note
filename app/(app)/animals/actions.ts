@@ -24,10 +24,12 @@ import { getAnimal, getSettings } from "@/lib/db/queries";
 import {
   animalIsReferenced,
   deleteOwnedAnimal,
+  deleteOwnedFeeding,
   deleteOwnedWeight,
   getOwnedAnimal,
   getOwnedAnimalsByIds,
   insertOwnedAnimal,
+  insertOwnedFeeding,
   insertOwnedWeight,
   issueNextAnimalCode,
   patchOwnedAnimalCadence,
@@ -314,6 +316,35 @@ export async function addWeight(animalId: string, formData: FormData) {
 
   revalidateApp("/", `/animals/${animalId}`);
   return actionOk(`/animals/${animalId}?recorded=1`);
+}
+
+export async function addFeeding(animalId: string, formData: FormData) {
+  const fedOn = textField(formData, "fedOn") || new Date().toISOString().slice(0, 10);
+  try {
+    const user = await requireAppUser();
+    await insertOwnedFeeding(user.id, {
+      id: newId(),
+      animalId,
+      fedOn,
+      food: textField(formData, "food"),
+      notes: textField(formData, "notes"),
+    });
+  } catch (error) {
+    return actionError(error, "記録できませんでした。");
+  }
+  revalidateApp("/", "/animals", `/animals/${animalId}`);
+  return actionOk(`/animals/${animalId}?fed=1#feeding`);
+}
+
+export async function deleteFeeding(animalId: string, feedingId: string) {
+  try {
+    const user = await requireAppUser();
+    await deleteOwnedFeeding(user.id, animalId, feedingId);
+  } catch (error) {
+    return actionError(error, "削除できませんでした。");
+  }
+  revalidateApp("/animals", `/animals/${animalId}`);
+  return actionOk(`/animals/${animalId}#feeding`);
 }
 
 export async function updateCheckCadence(id: string, formData: FormData) {

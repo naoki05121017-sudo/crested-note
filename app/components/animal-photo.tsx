@@ -18,7 +18,7 @@ export function AnimalPhoto({
       src={animalPhotoAppSrc(src)}
       alt={alt}
       className={className}
-      loading={loading}
+      loading={loading ?? "lazy"}
       decoding="async"
     />
   );

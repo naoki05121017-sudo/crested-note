@@ -15,6 +15,7 @@ import {
   type AnimalGeneRecord,
   type AnimalRecord,
   type Breeding,
+  type FeedingLogRecord,
   type EggResult,
   type SettingsRecord,
   type WeightLogRecord,
@@ -663,6 +664,106 @@ export async function deleteOwnedWeight(
   if (!data?.length) {
     throw new Error("記録が見つかりません。");
   }
+}
+
+function asFeedingLogRecord(row: Record<string, unknown>): FeedingLogRecord {
+  return {
+    id: String(row.id),
+    animalId: String(row.animal_id),
+    fedOn: String(row.fed_on ?? ""),
+    food: String(row.food ?? ""),
+    notes: String(row.notes ?? ""),
+  };
+}
+
+function feedingTableMissing(error: { code?: string; message: string } | null) {
+  return Boolean(
+    error &&
+      (error.code === "42P01" ||
+        error.code === "PGRST205" ||
+        error.message.includes("feeding_logs")),
+  );
+}
+
+export async function listLatestFeedingsForAnimals(animalIds: string[]) {
+  const wanted = [...new Set(animalIds.filter(Boolean))];
+  if (wanted.length === 0) return [];
+  const client = createAdminClient();
+  const { data, error } = await retryOnJwtIssuedAtFuture(() =>
+    client
+      .from("feeding_logs")
+      .select("id, animal_id, fed_on, food, notes")
+      .in("animal_id", wanted)
+      .order("fed_on", { ascending: false })
+      .order("created_at", { ascending: false })
+      .limit(Math.max(wanted.length * 4, 40)),
+  );
+  if (feedingTableMissing(error)) return [];
+  if (error) throw new Error(`feeding_logs を読めません: ${error.message}`);
+  const seen = new Set<string>();
+  const rows: FeedingLogRecord[] = [];
+  for (const raw of (data ?? []) as Record<string, unknown>[]) {
+    const row = asFeedingLogRecord(raw);
+    if (seen.has(row.animalId)) continue;
+    seen.add(row.animalId);
+    rows.push(row);
+  }
+  return rows;
+}
+
+export async function listFeedingsForAnimal(animalId: string) {
+  const client = createAdminClient();
+  const { data, error } = await retryOnJwtIssuedAtFuture(() =>
+    client
+      .from("feeding_logs")
+      .select("id, animal_id, fed_on, food, notes")
+      .eq("animal_id", animalId)
+      .order("fed_on", { ascending: false })
+      .order("created_at", { ascending: false })
+      .limit(30),
+  );
+  if (feedingTableMissing(error)) return [];
+  if (error) throw new Error(`feeding_logs を読めません: ${error.message}`);
+  return ((data ?? []) as Record<string, unknown>[]).map(asFeedingLogRecord);
+}
+
+export async function insertOwnedFeeding(userId: string, row: FeedingLogRecord) {
+  const owned = await getOwnedAnimal(userId, row.animalId);
+  if (!owned) throw new Error("個体が見つかりません。");
+  const client = createAdminClient();
+  const { error } = await retryOnJwtIssuedAtFuture(() =>
+    client.from("feeding_logs").insert({
+      id: postgresUuid(row.id, "feeding_logs"),
+      animal_id: row.animalId,
+      fed_on: row.fedOn,
+      food: row.food,
+      notes: row.notes,
+    }),
+  );
+  if (feedingTableMissing(error)) {
+    throw new Error("給餌記録の準備がまだ終わっていません。");
+  }
+  if (error) throw new Error(`feeding_logs を保存できません: ${error.message}`);
+}
+
+export async function deleteOwnedFeeding(
+  userId: string,
+  animalId: string,
+  feedingId: string,
+) {
+  const owned = await getOwnedAnimal(userId, animalId);
+  if (!owned) throw new Error("個体が見つかりません。");
+  const client = createAdminClient();
+  const { data, error } = await retryOnJwtIssuedAtFuture(() =>
+    client
+      .from("feeding_logs")
+      .delete()
+      .eq("id", postgresUuid(feedingId, "feeding_logs"))
+      .eq("animal_id", animalId)
+      .select("id"),
+  );
+  if (error) throw new Error(`feeding_logs を削除できません: ${error.message}`);
+  if (!data?.length) throw new Error("記録が見つかりません。");
 }
 
 export async function listOwnedBreedingsForAnimal(
