@@ -295,7 +295,7 @@ export function HomeDashboard({
                   className="flex min-h-12 min-w-0 items-center justify-between gap-3 py-2.5 active:opacity-70"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-[15px] text-white/80">{animal.name}</p>
+                    <p className="truncate text-base font-bold text-white/90">{animal.name}</p>
                     <p className="mt-0.5 text-xs text-white/32">{log.weighedOn}</p>
                   </div>
                   <p className="shrink-0 text-[1.65rem] font-semibold tabular-nums leading-none nc-tone-mint">
@@ -315,7 +315,7 @@ export function HomeDashboard({
             href={`/animals/${growthAnimal.id}`}
             className="flex min-h-9 items-center justify-between gap-3 py-0 active:opacity-70"
           >
-            <p className="min-w-0 truncate text-[15px] text-white/70">{growthAnimal.name}</p>
+            <p className="min-w-0 truncate text-base font-bold text-white/90">{growthAnimal.name}</p>
             <p className="shrink-0 text-sm text-white/38">グラフを見る →</p>
           </Link>
         ) : (

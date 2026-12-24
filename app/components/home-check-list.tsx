@@ -26,7 +26,7 @@ export function HomeCheckList({
               href={`/animals/${item.id}#weight`}
               className="flex min-h-11 min-w-0 items-center justify-between gap-4 py-1.5 text-[15px] active:opacity-70"
             >
-              <span className="min-w-0 truncate text-white/80">{item.name}</span>
+              <span className="min-w-0 truncate font-bold text-white/90">{item.name}</span>
               <span
                 className={`shrink-0 tabular-nums ${
                   item.due ? "text-[#e0b08a]" : "nc-tone-mint"

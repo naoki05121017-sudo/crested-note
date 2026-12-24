@@ -1080,7 +1080,7 @@ html.theme-light .nc-tab-active, html[data-theme="light"] .nc-tab-active { color
 .nc-num-mint { color: #3f6b52; }
 h1, h2 { font-weight: 800; letter-spacing: -0.01em; }
 html.theme-light .text-white, html[data-theme="light"] .text-white { color: #1c241e; }
-html.theme-light [class*="text-white/"], html[data-theme="light"] [class*="text-white/"] { color: rgba(28, 36, 30, 0.55); }
+html.theme-light [class*="text-white/"], html[data-theme="light"] [class*="text-white/"] { color: rgba(28, 36, 30, 0.78); }
 html.theme-light .nc-btn, html[data-theme="light"] .nc-btn,
 html.theme-light .bg-ink, html[data-theme="light"] .bg-ink,
 html.theme-light .bg-ink .text-white, html[data-theme="light"] .bg-ink .text-white { color: #fff; }
