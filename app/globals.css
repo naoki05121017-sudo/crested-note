@@ -1122,3 +1122,21 @@ html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { background: #f7
 .nc-more-sheet a:hover { background: rgba(243,239,228,0.08) !important; }
 .nc-tab-bar a[class*="text-white"], .nc-tab-bar button[class*="text-white"] { color: rgba(243,239,228,0.6) !important; }
 .nc-tab-bar .nc-tab-active { color: #e08a4c !important; }
+
+/* Airbnb discipline: white canvas, ink, gray ladder, one orange accent */
+html.theme-light body, html[data-theme="light"] body { background: #fff; color: #222; }
+html.theme-light .nc-panel, html[data-theme="light"] .nc-panel { background: #fff; border-color: #ddd; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.05); }
+.nc-today { background: #f7f7f7 !important; color: #222; border-color: #ddd !important; }
+.nc-today h1 { color: #222; }
+.nc-today .text-muted { color: #6a6a6a; }
+.nc-today .nc-btn-ghost { background: #fff; color: #222; border-color: #ddd; }
+.nc-tab-bar { background: #fff !important; color: #222; border-color: #ddd; }
+.nc-tab-bar a[class*="text-white"], .nc-tab-bar button[class*="text-white"] { color: #6a6a6a !important; }
+.nc-more-sheet { background: #fff !important; color: #222 !important; }
+.nc-more-sheet .text-muted { color: #6a6a6a !important; }
+.nc-more-sheet a { color: #222; }
+.nc-more-sheet a:hover { background: #f7f7f7 !important; }
+.nc-num-mint, .nc-tone-mint { color: #222; }
+.nc-section-kicker { color: #6a6a6a !important; }
+.nc-section-title h2, h1 { color: #222; }
+html.theme-dark .nc-section-title h2, html[data-theme="dark"] .nc-section-title h2 { color: #f3efe4; }
