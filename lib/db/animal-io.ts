@@ -862,6 +862,7 @@ export async function insertFeedingForAllOwned(
   userId: string,
   food: string,
   fedOn: string,
+  onlyIds?: string[],
 ): Promise<number> {
   const client = createAdminClient();
   const { data: animals, error: animalsError } = await retryOnJwtIssuedAtFuture(() =>
@@ -874,7 +875,7 @@ export async function insertFeedingForAllOwned(
   if (!ids.length) return 0;
   const latest = await listLatestFeedingsForAnimals(ids);
   const fedToday = new Set(latest.filter((row) => row.fedOn === fedOn).map((row) => row.animalId));
-  const targets = ids.filter((id) => !fedToday.has(id));
+  const targets = ids.filter((id) => !fedToday.has(id) && (!onlyIds || onlyIds.includes(id)));
   if (!targets.length) return 0;
   const { error } = await retryOnJwtIssuedAtFuture(() =>
     client.from("feeding_logs").insert(
@@ -891,4 +892,19 @@ export async function insertFeedingForAllOwned(
   );
   if (error) throw new Error(`feeding_logs を保存できません: ${error.message}`);
   return targets.length;
+}
+
+export async function deleteFeedingsOnDate(userId: string, fedOn: string): Promise<number> {
+  const client = createAdminClient();
+  const { data: animals } = await retryOnJwtIssuedAtFuture(() =>
+    client.from("animals").select("id").eq("user_id", userId),
+  );
+  const ids = ((animals ?? []) as { id: string }[]).map((r) => r.id);
+  if (!ids.length) return 0;
+  const { data, error } = await retryOnJwtIssuedAtFuture(() =>
+    client.from("feeding_logs").delete().in("animal_id", ids)
+      .gte("fed_at", `${fedOn}T00:00:00+09:00`).lt("fed_at", `${fedOn}T23:59:59+09:00`).select("id"),
+  );
+  if (error) throw new Error(`給餌記録を削除できません: ${error.message}`);
+  return data?.length ?? 0;
 }

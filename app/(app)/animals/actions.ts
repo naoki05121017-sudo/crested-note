@@ -30,6 +30,7 @@ import {
   getOwnedAnimalsByIds,
   insertOwnedAnimal,
   insertFeedingForAllOwned,
+  deleteFeedingsOnDate,
   insertOwnedFeeding,
   insertOwnedWeight,
   issueNextAnimalCode,
@@ -396,7 +397,8 @@ export async function addFeedingForAll(formData: FormData) {
   const fedOn = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
   try {
     const user = await requireAppUser();
-    const count = await insertFeedingForAllOwned(user.id, textField(formData, "food"), fedOn);
+    const selected = formData.getAll("animal").map(String);
+    const count = await insertFeedingForAllOwned(user.id, textField(formData, "food"), fedOn, selected.length ? selected : undefined);
     revalidateApp("/", "/animals");
     return actionNotice(count ? `${count}匹に記録しました` : "今日は全員記録済みです");
   } catch (error) {
@@ -426,5 +428,17 @@ export async function addWeightsForAll(formData: FormData) {
     return actionNotice(count ? `${count}匹に記録しました` : "体重を入れてください");
   } catch (error) {
     return actionError(error, "記録できませんでした。");
+  }
+}
+
+export async function deleteTodayFeedings() {
+  const fedOn = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+  try {
+    const user = await requireAppUser();
+    const count = await deleteFeedingsOnDate(user.id, fedOn);
+    revalidateApp("/", "/animals");
+    return actionNotice(`${count}件を削除しました`);
+  } catch (error) {
+    return actionError(error, "削除できませんでした。");
   }
 }

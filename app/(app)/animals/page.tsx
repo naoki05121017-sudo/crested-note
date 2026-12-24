@@ -7,7 +7,7 @@ import {
   CrestLinkRedeemFallback,
 } from "@/app/(app)/animals/crest-link-redeem";
 import { requireAppUser } from "@/lib/auth/session";
-import { addFeedingForAll, addWeightsForAll } from "@/app/(app)/animals/actions";
+import { addFeedingForAll, addWeightsForAll, deleteTodayFeedings } from "@/app/(app)/animals/actions";
 import { MutationForm } from "@/app/components/mutation-form";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { getSettings } from "@/lib/db/queries";
@@ -108,7 +108,7 @@ export default async function AnimalsPage({
 
       {listed.total > 0 ? (
         <MutationForm action={addFeedingForAll} className="flex min-w-0 flex-col gap-2 text-ink">
-          <p className="text-sm font-semibold">全員に給餌</p>
+          <p className="text-sm font-semibold">給餌を一括記録（選んだ子だけ）</p>
           <div className="flex flex-wrap gap-2">
             {settings.feedingFoods.map((food, i) => (
               <label key={food} className="cursor-pointer">
@@ -119,11 +119,22 @@ export default async function AnimalsPage({
               </label>
             ))}
           </div>
+          <div className="flex flex-wrap gap-2">
+            {animals.filter((a) => a.status !== "sold" && a.status !== "deceased").map((a) => (
+              <label key={a.id} className="cursor-pointer">
+                <input type="checkbox" name="animal" value={a.id} defaultChecked className="peer sr-only" />
+                <span className="block rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium shadow-sm peer-checked:bg-[#2f5d45] peer-checked:text-white">{a.name}</span>
+              </label>
+            ))}
+          </div>
           <PendingSubmitButton pendingLabel="記録しています…" className="nc-btn w-full sm:w-fit">
-            全員に記録する
+            選んだ子に記録する
           </PendingSubmitButton>
         </MutationForm>
       ) : null}
+      <MutationForm action={deleteTodayFeedings}>
+        <button type="submit" className="nc-btn-ghost min-h-10 px-4 text-sm">今日の給餌記録を全部消す</button>
+      </MutationForm>
 
       {animals.length === 0 ? (
         <section className="nc-panel px-5 py-10 text-center text-ink sm:p-12">
