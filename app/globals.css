@@ -1191,3 +1191,14 @@ body { background: #121412 !important; color: #efece6 !important; }
 main { animation: ncRise 0.7s cubic-bezier(0.22,1,0.36,1) both; }
 @keyframes ncRise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 img { transition: transform 0.45s ease; }
+
+/* Dark only, contrast fix */
+body, .nc-panel, .nc-more-sheet { color: #efece6 !important; }
+.nc-panel p, .nc-panel span, .nc-panel li, .nc-panel a { color: inherit; }
+.text-ink, [class*="text-[#1"], [class*="text-black"] { color: #efece6 !important; }
+.text-muted { color: #a8b2aa !important; }
+.bg-white, [class*="bg-[#fff"], [class*="bg-[#f7"], [class*="bg-[#efe"] { background: #1b1f1c !important; color: #efece6 !important; }
+.nc-btn-ghost { color: #efece6 !important; }
+main { animation: ncFade 0.4s ease both; }
+@keyframes ncFade { from { opacity: 0; } to { opacity: 1; } }
+a:active, button:active { transform: scale(0.99); }
