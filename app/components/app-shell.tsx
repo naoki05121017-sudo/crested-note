@@ -17,6 +17,7 @@ import {
 } from "@/app/components/icons";
 import { LegalNav } from "@/app/components/legal-nav";
 import { MobileAppNav } from "@/app/components/mobile-app-nav";
+import { StartupNotice } from "@/app/components/startup-notice";
 import { PressRoot } from "@/app/components/press-root";
 import { SoftNavForm } from "@/app/components/soft-nav-form";
 
@@ -399,6 +400,7 @@ export function AppShell({
               chromeHidden ? "pb-10" : "pb-24 lg:pb-10"
             }`}
           >
+            <StartupNotice />
             {children}
           </main>
           <footer className="hidden px-4 pb-10 text-center text-xs leading-5 text-white/40 sm:px-8 lg:block">
