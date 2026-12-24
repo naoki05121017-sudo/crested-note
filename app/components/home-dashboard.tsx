@@ -252,7 +252,14 @@ export function HomeDashboard({
           </div>
         </section>
       ) : (
-        <section className="nc-panel nc-today px-4 py-4">
+        <>{animals[0]?.photoUrl ? (
+          <Link href={`/animals/${animals[0].id}`} className="relative -mx-4 block overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={animals[0].photoUrl} alt={animals[0].name} className="aspect-[4/5] w-full object-cover" />
+            <span className="absolute bottom-3 left-4 text-sm font-bold tracking-[0.18em] text-white drop-shadow">{animals[0].name}</span>
+          </Link>
+        ) : null}
+        <section className="nc-panel nc-today mt-3 px-4 py-4">
           <p className="text-xs font-bold tracking-[0.14em] text-[#e08a4c]">TODAY</p>
           <h1 className="mt-1 text-2xl font-extrabold">今日のクレス</h1>
           <p className="mt-1 text-sm text-muted">{animals.length}匹を飼育中</p>
@@ -262,7 +269,7 @@ export function HomeDashboard({
             <Link href="/gallery" className="nc-btn-ghost min-h-12">みんなのクレス</Link>
             <Link href="/compare" className="nc-btn-ghost min-h-12">全国比較</Link>
           </div>
-        </section>
+        </section></>
       )}
 
       <div className="mt-3 flex flex-col gap-3">
