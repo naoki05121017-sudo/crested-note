@@ -7,7 +7,7 @@ import {
   CrestLinkRedeemFallback,
 } from "@/app/(app)/animals/crest-link-redeem";
 import { requireAppUser } from "@/lib/auth/session";
-import { addFeedingForAll } from "@/app/(app)/animals/actions";
+import { addFeedingForAll, addWeightsForAll } from "@/app/(app)/animals/actions";
 import { MutationForm } from "@/app/components/mutation-form";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { getSettings } from "@/lib/db/queries";
@@ -136,7 +136,24 @@ export default async function AnimalsPage({
           </Link>
         </section>
       ) : (
-        <AnimalsCollection animals={animals} latestById={latestById} fedById={fedById} />
+        <>
+        <details className="nc-panel px-4 py-3">
+        <summary className="cursor-pointer text-sm font-bold">体重を一括記録</summary>
+        <MutationForm action={addWeightsForAll} className="mt-3 flex flex-col gap-2">
+          {animals.filter((a) => a.status !== "sold" && a.status !== "deceased").map((a) => (
+            <label key={a.id} className="flex items-center justify-between gap-3 text-sm font-semibold">
+              <span className="min-w-0 truncate">{a.name}</span>
+              <span className="flex shrink-0 items-center gap-1">
+                <input name={`weight_${a.id}`} inputMode="decimal" placeholder={latestById[a.id] ? String(latestById[a.id]?.weightG) : ""} className="nc-input w-24 px-3 py-2 text-right" />
+                g
+              </span>
+            </label>
+          ))}
+          <button type="submit" className="nc-btn min-h-11 w-full">入れた子だけ記録</button>
+        </MutationForm>
+      </details>
+      <AnimalsCollection animals={animals} latestById={latestById} fedById={fedById} />
+        </>
       )}
 
       {listed.total > listed.pageSize ? (

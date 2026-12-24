@@ -403,3 +403,28 @@ export async function addFeedingForAll(formData: FormData) {
     return actionError(error, "記録できませんでした。");
   }
 }
+
+export async function addWeightsForAll(formData: FormData) {
+  const weighedOn = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+  try {
+    const user = await requireAppUser();
+    let count = 0;
+    for (const [key, value] of formData.entries()) {
+      if (!key.startsWith("weight_")) continue;
+      const weightG = Number(String(value).trim());
+      if (!Number.isFinite(weightG) || weightG <= 0) continue;
+      await insertOwnedWeight(user.id, {
+        id: newId(),
+        animalId: key.slice("weight_".length),
+        weighedOn,
+        weightG,
+        notes: "",
+      });
+      count += 1;
+    }
+    revalidateApp("/", "/animals");
+    return actionNotice(count ? `${count}匹に記録しました` : "体重を入れてください");
+  } catch (error) {
+    return actionError(error, "記録できませんでした。");
+  }
+}

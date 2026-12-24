@@ -47,6 +47,14 @@ export default async function SettingsPage({
       </section>
 
       <section>
+        <SectionLabel>データ</SectionLabel>
+        <Card>
+          <a href="/api/export" className="nc-btn min-h-12 w-full sm:w-auto">個体・体重・給餌を書き出す</a>
+          <p className="mt-2 text-sm text-muted">ファイルで手元に残せます。</p>
+        </Card>
+      </section>
+
+      <section>
         <SectionLabel>アカウント</SectionLabel>
         <Card>
           <form action={signOut}>

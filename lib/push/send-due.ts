@@ -115,7 +115,35 @@ export async function sendDueCheckPushes(now = new Date()): Promise<{
     }
   }
 
-  const due = dueCheckPushes(
+  const feedingDue: typeof dueCheckPushes extends never ? never : ReturnType<typeof dueCheckPushes> = [];
+  if (animalIds.length > 0) {
+    const { data: feedings } = await client
+      .from("feeding_logs")
+      .select("animal_id, fed_at")
+      .in("animal_id", animalIds)
+      .order("fed_at", { ascending: false });
+    const latestFed = new Map<string, string>();
+    for (const row of feedings ?? []) {
+      const id = String(row.animal_id);
+      if (!latestFed.has(id)) latestFed.set(id, String(row.fed_at ?? "").slice(0, 10));
+    }
+    for (const row of animalRows) {
+      if (row.status === "sold" || row.status === "deceased") continue;
+      const last = latestFed.get(String(row.id));
+      if (!last) continue;
+      const days = Math.round((Date.parse(asOf) - Date.parse(last)) / 86400000);
+      if (days < 3) continue;
+      feedingDue.push({
+        animalId: String(row.id),
+        userId: String(row.user_id),
+        name: String(row.name ?? ""),
+        title: `${row.name}の給餌の時間です🦎`,
+        body: `前回の給餌から${days}日たっています。`,
+        path: `/animals/${row.id}`,
+      });
+    }
+  }
+  const weightDue = dueCheckPushes(
     animalRows.map((row) => ({
       id: String(row.id),
       name: String(row.name ?? ""),
@@ -126,6 +154,7 @@ export async function sendDueCheckPushes(now = new Date()): Promise<{
     weightsByAnimal,
     asOf,
   );
+  const due = [...weightDue, ...feedingDue.filter((f) => !weightDue.some((w) => w.animalId === f.animalId))];
 
   const byUser = new Map<string, SubRow[]>();
   for (const sub of subscriptions) {
