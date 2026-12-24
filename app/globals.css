@@ -1222,3 +1222,10 @@ html.theme-light .nc-more-sheet, html[data-theme="light"] .nc-more-sheet { backg
 html.theme-light .nc-more-sheet a, html[data-theme="light"] .nc-more-sheet a { color: #22241f !important; }
 html.theme-light header, html[data-theme="light"] header { background: #f7f6f2 !important; }
 html.theme-light .bg-white, html[data-theme="light"] .bg-white { background: #fff !important; color: #22241f !important; }
+
+/* Light theme component fixes */
+html.theme-light input, html.theme-light select, html.theme-light textarea,
+html[data-theme="light"] input, html[data-theme="light"] select, html[data-theme="light"] textarea { background: #fff !important; color: #22241f !important; border-color: #d8d2c4 !important; }
+html.theme-light label, html[data-theme="light"] label { color: #22241f; }
+html.theme-light [class*="bg-[#1"], html.theme-light [class*="bg-black"],
+html[data-theme="light"] [class*="bg-[#1"], html[data-theme="light"] [class*="bg-black"] { background: #efece6 !important; color: #22241f !important; }
