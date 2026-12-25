@@ -47,7 +47,7 @@ export default async function ChecksPage() {
           </Link>
         </section>
       ) : (
-        <section className="nc-lift rounded-[2rem] bg-gradient-to-br from-[#fff6e8] to-[#fff8fb] p-5 text-ink sm:p-6">
+        <section className="nc-check-card nc-lift rounded-[2rem] bg-gradient-to-br from-[#fff6e8] to-[#fff8fb] p-5 text-ink sm:p-6">
           <HomeCheckList items={checks} />
         </section>
       )}
