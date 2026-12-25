@@ -6,6 +6,7 @@ import { CrestPhoto, TitleCrown } from "@/app/components/crest-photo";
 import { HomeAnimalPreview } from "@/app/components/home-animal-preview";
 import { HomeSectionTitle } from "@/app/components/home-section-title";
 import { PhotoAlbumGrid, type PhotoAlbumItem } from "@/app/components/photo-album-grid";
+import { OnboardingCard } from "@/app/components/onboarding-card";
 import { HomeCheckList } from "@/app/components/home-check-list";
 import { HOME_PHOTO_PREVIEW } from "@/lib/db/animal-search";
 import { averageCollectionCopy } from "@/lib/stats/japan";
@@ -272,6 +273,7 @@ export function HomeDashboard({
         </section></>
       )}
 
+      <OnboardingCard animalCount={animalCount} neverFed={feedingSummary?.never ?? 0} />
       <div className="mt-3 grid grid-cols-2 gap-3">
       <section className="nc-panel min-w-0 px-4 py-4">
         <HomeSectionTitle kicker="WEIGHT" title="最新の体重" tone="mint" />
