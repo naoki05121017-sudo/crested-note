@@ -5,7 +5,8 @@ export function OnboardingCard({ animalCount, neverFed }: { animalCount: number;
   const [show, setShow] = useState(false);
   useEffect(() => { if (!localStorage.getItem("nc-onboarding-skip")) setShow(true); }, []);
   if (!show) return null;
-  const step = animalCount === 0 ? 1 : neverFed > 0 ? 2 : 3;
+  const step = animalCount === 0 ? 1 : neverFed >= animalCount ? 2 : 3;
+  if (step === 3 && animalCount > 0) return null;
   const items = [
     { n: 1, t: "クレスを登録する", href: "/animals/new" },
     { n: 2, t: "給餌・体重を記録する", href: "/animals" },

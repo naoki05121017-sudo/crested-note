@@ -22,6 +22,7 @@ function SectionLabel({ children }: { children: string }) {
   return <p className="mb-2 px-0.5 text-sm text-white/45">{children}</p>;
 }
 
+import { OnboardingReset } from "@/app/components/onboarding-reset";
 export default async function SettingsPage({
   searchParams,
 }: {
@@ -40,7 +41,7 @@ export default async function SettingsPage({
       <PageHeader kicker="SETTINGS" title="設定" description="ニックネーム、公開、通知。" />
 
       <section>
-        <SectionLabel>テーマ</SectionLabel>
+        <SectionLabel>ガイド</SectionLabel><div className="nc-panel px-4 py-4"><OnboardingReset /></div><SectionLabel>テーマ</SectionLabel>
         <Card>
           <ThemeSettings />
         </Card>
