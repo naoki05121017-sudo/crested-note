@@ -393,8 +393,16 @@ export async function setGalleryCover(formData: FormData) {
   return actionOk();
 }
 
+function feedingDateField(formData: FormData): string | null {
+  const today = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+  const fedOn = textField(formData, "fedOn") || today;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fedOn) || fedOn > today) return null;
+  return fedOn;
+}
+
 export async function addFeedingForAll(formData: FormData) {
-  const fedOn = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+  const fedOn = feedingDateField(formData);
+  if (!fedOn) return actionNotice("日付を確認してください");
   try {
     const user = await requireAppUser();
     let count = 0;
@@ -436,8 +444,9 @@ export async function addWeightsForAll(formData: FormData) {
   }
 }
 
-export async function deleteTodayFeedings() {
-  const fedOn = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+export async function deleteTodayFeedings(formData: FormData) {
+  const fedOn = feedingDateField(formData);
+  if (!fedOn) return actionNotice("日付を確認してください");
   try {
     const user = await requireAppUser();
     const count = await deleteFeedingsOnDate(user.id, fedOn);

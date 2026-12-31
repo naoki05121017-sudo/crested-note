@@ -82,6 +82,7 @@ export default async function AnimalsPage({
   const fedById: Record<string, string | undefined> = {};
   for (const row of feedingRows) fedById[row.animalId] = row.fedOn;
   animals.sort((a, b) => (fedById[a.id] ?? "").localeCompare(fedById[b.id] ?? ""));
+  const todayJst = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
   const pageCount = Math.max(1, Math.ceil(listed.total / listed.pageSize));
   const query = new URLSearchParams();
   if (q) query.set("q", q);
@@ -110,6 +111,11 @@ export default async function AnimalsPage({
         <details className="nc-panel px-4 py-3">
           <summary className="cursor-pointer text-sm font-bold">給餌を一括記録</summary>
           <MutationForm action={addFeedingForAll} className="mt-3 flex flex-col gap-2 text-ink">
+            <label className="flex items-center justify-between gap-3 text-sm font-semibold">
+              <span>餌をあげた日</span>
+              <input type="date" name="fedOn" defaultValue={todayJst} max={todayJst} className="nc-input w-40 min-w-0" />
+            </label>
+            <p className="text-xs text-muted">記録を忘れてた分は、日付を戻して記録できます。</p>
             {animals.filter((a) => a.status !== "sold" && a.status !== "deceased").map((a) => (
               <div key={a.id} className="flex items-center justify-between gap-3 text-sm font-semibold">
                 <span className="min-w-0 truncate">{a.name}</span>
@@ -127,8 +133,9 @@ export default async function AnimalsPage({
               選んだ子だけ記録
             </PendingSubmitButton>
           </MutationForm>
-          <MutationForm action={deleteTodayFeedings} className="mt-2">
-            <button type="submit" className="nc-btn-ghost min-h-10 w-full px-4 text-sm">今日の給餌記録を全部消す</button>
+          <MutationForm action={deleteTodayFeedings} className="mt-2 flex items-center gap-2">
+            <input type="date" name="fedOn" defaultValue={todayJst} max={todayJst} aria-label="消す給餌記録の日付" className="nc-input w-40 min-w-0 shrink-0" />
+            <button type="submit" className="nc-btn-ghost min-h-10 flex-1 px-4 text-sm">この日の給餌記録を全部消す</button>
           </MutationForm>
         </details>
       ) : null}
